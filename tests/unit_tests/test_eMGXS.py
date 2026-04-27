@@ -102,3 +102,39 @@ def test_total_correction(emgxs):
     assert np.sum(scatter_after[0::order+1]) < np.sum(scatter_before[0::order+1])
     # Total must remain non-negative everywhere
     assert np.all(total_after >= 0)
+
+def test_replace(emgxs):
+    name        = "dome_hd_concrete"
+    temperature = "294K"
+
+    # ── Build a source EMGXS with modified data ───────────────────────────────
+    source = elsa.EMGXS.from_hdf5("tests/unit_tests/mgxs.h5")
+    factor = 0.9
+    correctionVector = np.full(len(source[name][temperature]["total"]["value"]), factor)
+    source.total_correction(name, correctionVector, temperature)
+
+    # ── Snapshot before replace ───────────────────────────────────────────────
+    total_before = emgxs[name][temperature]["total"]["value"].copy()
+
+    # ── Apply replace ─────────────────────────────────────────────────────────
+    emgxs.replace(name, source, temperature)
+
+    # ── Check replaced material matches source ────────────────────────────────
+    np.testing.assert_array_equal(
+        emgxs[name][temperature]["total"]["value"],
+        source[name][temperature]["total"]["value"]
+    )
+    np.testing.assert_array_equal(
+        emgxs[name][temperature]["scatter_data"]["scatter_matrix"]["value"],
+        source[name][temperature]["scatter_data"]["scatter_matrix"]["value"]
+    )
+
+    # ── Check other materials are untouched ───────────────────────────────────
+    for other in ["dome_air", "dome_water"]:
+        np.testing.assert_array_equal(
+            emgxs[other][temperature]["total"]["value"],
+            source[other][temperature]["total"]["value"]
+        )
+
+    # ── Check the replace actually changed something ──────────────────────────
+    assert not np.array_equal(emgxs[name][temperature]["total"]["value"], total_before)
