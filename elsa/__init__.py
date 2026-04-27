@@ -85,6 +85,7 @@ import openmc
 from .energyGroups import EnergyGroups
 from .eGeometry import EGeometry
 from .eMaterials import EMaterial, EMaterials
+from .eMGXS import EMGXS
 from .eModel import EModel
 from .eParameters import EParameter, EParameters
 from .eStatePoint import EStatePoint
