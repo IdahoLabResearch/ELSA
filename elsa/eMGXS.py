@@ -27,7 +27,8 @@ class EMGXS(dict):
         """
         assert name in source, f"'{name}' not found in source EMGXS."
         assert temperature in source[name], f"'{temperature}' not found in source['{name}']."
-
+        if name not in self.keys():
+            self[name] = {}
         self[name][temperature] = source[name][temperature]
 
     def total_correction(self, name:str, correctionVector:np.ndarray, temperature:str="294K"):
