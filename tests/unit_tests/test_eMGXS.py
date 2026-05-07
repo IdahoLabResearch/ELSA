@@ -117,7 +117,7 @@ def test_replace(emgxs):
     total_before = emgxs[name][temperature]["total"]["value"].copy()
 
     # ── Apply replace ─────────────────────────────────────────────────────────
-    emgxs.replace(name, source, temperature)
+    emgxs.replace(name, source)
 
     # ── Check replaced material matches source ────────────────────────────────
     np.testing.assert_array_equal(

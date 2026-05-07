@@ -12,9 +12,9 @@ class EMGXS(dict):
     def __init__(self):
         super().__init__()
 
-    def replace(self, name: str, source: "EMGXS", temperature: str = "294K") -> None:
+    def replace(self, name: str, source: "EMGXS") -> None:
         """
-        Replace a material's data at a given temperature in-place from a source EMGXS.
+        Replace a material's data in-place from a source EMGXS.
 
         Parameters
         ----------
@@ -22,15 +22,9 @@ class EMGXS(dict):
             Name of the material to replace (e.g. "dome_hd_concrete").
         source : EMGXS
             Source EMGXS object to copy from.
-        temperature : str
-            Temperature key to replace. Defaults to "294K".
         """
         assert name in source, f"'{name}' not found in source EMGXS."
-        assert temperature in source[name], f"'{temperature}' not found in source['{name}']."
-        if name not in self.keys():
-            self[name] = {}
-        for key in ['attrs', 'kTs', temperature]:
-            self[name][key] = source[name][key]
+        self[name] = source[name]
 
     def total_correction(self, name:str, correctionVector:np.ndarray, temperature:str="294K"):
         node = self[name][temperature]
