@@ -92,3 +92,35 @@ class LatticeManager:
         lattice.lower_left = (xmin, ymin)
         lattice.pitch = (pitch, pitch)
         return lattice
+
+    @staticmethod
+    def RectLattice2DExtruded(
+        pitch: float,
+        zPitch: float,
+        universe_map: str,
+        universe_list: list[openmc.Universe],
+        x0: float = 0.0,
+        y0: float = 0.0,
+        z0: float = 0.0,
+        lattice_id: int | None = None,
+        name: str = "",
+        nLayers: int=1,
+    ) -> openmc.RectLattice:
+        # Make Lattice list
+        latticeList = []
+        for line in [string for string in universe_map.split("\n") if string != ""]:
+            rowList = []
+            for char in [string for string in line.split(" ") if string != ""]:
+                ui = int(char)
+                rowList.append(universe_list[ui])
+            latticeList.append(list(rowList))
+        # build lattice
+        xmin = x0 - pitch * len(latticeList[0]) / 2
+        ymin = y0 - pitch * len(latticeList) / 2
+        zmin = z0 - zPitch * nLayers / 2
+        lattice = openmc.RectLattice(lattice_id, name)
+        lattice.universes = [latticeList] * nLayers
+        lattice.outer = universe_list[0]
+        lattice.lower_left = (xmin, ymin, zmin)
+        lattice.pitch = (pitch, pitch, zPitch)
+        return lattice

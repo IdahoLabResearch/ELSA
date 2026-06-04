@@ -254,3 +254,14 @@ class TallyManager:
         tally.filters = [meshFilter, *additional_filters]
         tally.scores = scores
         return tally
+
+    @staticmethod
+    def EnergyAndCell(
+        scores=["flux"], energyGroups=EnergyGroups.default, cell=None, 
+    ):
+        tally = openmc.Tally()
+        cellFilter = openmc.CellFilter(cell)
+        energyFilter = openmc.EnergyFilter(energyGroups)
+        tally.filters = [cellFilter, energyFilter]
+        tally.scores = scores
+        return tally

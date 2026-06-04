@@ -450,6 +450,22 @@ class RegionGenerator:
         return +xP0 & -xP1 & +yP0 & -yP1 & +zP0 & -zP1
 
     @staticmethod
+    def BoxParametric(
+        xLength: float,
+        yLength: float,
+        zLength: float,
+        origin: tuple = (0.,0.,0.),
+        ids_surface=(None, None, None, None, None, None),
+    ) -> openmc.Region:
+        x0 = origin[0] - xLength/2
+        x1 = origin[0] + xLength/2
+        y0 = origin[1] - yLength/2
+        y1 = origin[1] + yLength/2
+        z0 = origin[2] - zLength/2
+        z1 = origin[2] + zLength/2
+        return RegionGenerator.Box(x0, x1, y0, y1, z0, z1, ids_surface)
+
+    @staticmethod
     def OptionalBox(
         x0: float | None = None,
         x1: float | None = None,
@@ -738,6 +754,45 @@ class RegionGenerator:
         zP1 = openmc.ZPlane(z1, surface_id=ids_surface[1])
         cylinder = openmc.ZCylinder(x0=x0, y0=y0, r=r, surface_id=ids_surface[2])
         return -cylinder & +zP0 & -zP1
+
+    @staticmethod
+    def XRodParametric(
+        r: float = 1.0,
+        xLength: float = 2.0,
+        origin: tuple = (0.,0.,0.),
+        ids_surface=(None, None, None),
+    ) -> openmc.Region:
+        x0 = origin[0] - xLength/2
+        x1 = origin[0] + xLength/2
+        y0 = origin[1]
+        z0 = origin[2]
+        return RegionGenerator.XRod(y0, z0, r, x0, x1, ids_surface)
+
+    @staticmethod
+    def YRodParametric(
+        r: float = 1.0,
+        yLength: float = 2.0,
+        origin: tuple = (0.,0.,0.),
+        ids_surface=(None, None, None),
+    ) -> openmc.Region:
+        x0 = origin[0]
+        y0 = origin[1] - yLength/2
+        y1 = origin[1] + yLength/2
+        z0 = origin[2]
+        return RegionGenerator.YRod(x0, z0, r, y0, y1, ids_surface)
+
+    @staticmethod
+    def ZRodParametric(
+        r: float = 1.0,
+        zLength: float = 2.0,
+        origin: tuple = (0.,0.,0.),
+        ids_surface=(None, None, None),
+    ) -> openmc.Region:
+        x0 = origin[0] 
+        y0 = origin[1]
+        z0 = origin[2] - zLength/2
+        z1 = origin[2] + zLength/2
+        return RegionGenerator.ZRod(x0, y0, r, z0, z1, ids_surface)
 
     @staticmethod
     def Rod(

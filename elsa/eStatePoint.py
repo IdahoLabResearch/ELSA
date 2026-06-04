@@ -83,6 +83,14 @@ class EStatePoint(openmc.StatePoint):
                 f"{id:4d} - {tally.name:30s} : {[type(element) for element in tally.filters]} {tally.scores}"
             )
 
+    def get_scalar_value(self, tally_index: int):
+        tally = self.tallies[tally_index]
+        df = tally.get_pandas_dataframe()
+        result = {}
+        result["mean"] = df.at[0, "mean"]
+        result["std. dev."] = df.at[0, "std. dev."]
+        return result
+
     def get_energy_values(self, tally_index: int, normalisation=None):
         """
         Retrieve energy-dependent data from a specified tally.
@@ -284,6 +292,7 @@ class EStatePoint(openmc.StatePoint):
                 ufilter[key[0]] = value
             # Fill result dictionnary
             result = {}
+            result["mesh"] = self.get_mesh(tally_index)
             result["filters"] = ufilter
             result["mean"] = mean
             result["std. dev."] = stdDev
