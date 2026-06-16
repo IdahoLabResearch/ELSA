@@ -101,6 +101,7 @@ from .modelManager import ModelManager
 from .plotManager import PlotManager
 from .settingManager import SettingsManager
 from .tallyManager import TallyManager
+from .trisoManager import TrisoManager
 from .universeManager import UniverseManager
 from .submodel import Submodel, HomogeneousSubmodel, OnionSubmodel, PeasSubmodel
 from .sketch import Sketch, Curve
