@@ -202,6 +202,70 @@ class EMaterials(openmc.Materials):
             colors[material] = color
         return colors
 
+    def to_endf71(self) -> "EMaterials":
+        """
+        Lump ``C12``/``C13`` into the elemental ``C0`` nuclide for ENDF/B-VII.1.
+ 
+        ENDF/B-VII.1 provides carbon as a single elemental evaluation
+        (nuclide name ``"C0"``) rather than as separate ``C12``/``C13``
+        isotopic evaluations. For every material in the collection that
+        contains ``C12`` and/or ``C13`` (and/or a pre-existing ``C0``),
+        this method rebuilds the material's entire nuclide list as absolute
+        atom densities under ``density_units="sum"``, with ``C12``/``C13``
+        combined into a single ``"C0"`` entry. The result is compatible
+        with an ENDF/B-VII.1 (or similarly elemental-carbon) cross-section
+        library, while preserving the material's original total density
+        and the relative density of every other nuclide -- regardless of
+        whether the material was originally defined in ``"g/cm3"``,
+        ``"atom/b-cm"``, relative atom/weight fractions, or any other
+        supported density specification.
+ 
+        Materials that contain neither ``C12`` nor ``C13`` are left
+        completely unmodified, including their original ``density_units``.
+ 
+        Returns
+        -------
+        EMaterials
+            This same ``EMaterials`` instance (materials are modified
+            in place), returned to allow method chaining.
+ 
+        If ``material.isotropic`` references ``"C12"`` or ``"C13"`` by
+        name, those entries are repointed to ``"C0"`` so they do not
+        dangle after the isotopes are removed.
+        """
+        for material in self:
+            atom_densities = material.get_nuclide_atom_densities()
+ 
+            has_carbon_isotopes = "C12" in atom_densities or "C13" in atom_densities
+            if not has_carbon_isotopes:
+                continue  # nothing to convert; leave this material untouched
+ 
+            # Combine C12, C13, and any pre-existing C0 into one natural-carbon density.
+            c0_density = sum(
+                atom_densities.pop(nuclide, 0.0) for nuclide in ("C12", "C13", "C0")
+            )
+ 
+            # Rebuild the material from absolute atom densities so that the total
+            # density and every other nuclide's density are preserved exactly,
+            # independent of the material's original density specification.
+            for nuclide in list(material.get_nuclides()):
+                material.remove_nuclide(nuclide)
+            for nuclide, density in atom_densities.items():
+                material.add_nuclide(nuclide, density, percent_type="ao")
+            material.add_nuclide("C0", c0_density, percent_type="ao")
+            material.set_density("sum")
+ 
+            # Repoint any isotropic-scattering references from the removed
+            # isotopes to C0 so they don't dangle, without duplicating entries.
+            if material.isotropic:
+                updated_isotropic = []
+                for nuclide in material.isotropic:
+                    nuclide = "C0" if nuclide in ("C12", "C13") else nuclide
+                    if nuclide not in updated_isotropic:
+                        updated_isotropic.append(nuclide)
+                material.isotropic = updated_isotropic
+        return self
+
     @classmethod
     def from_xml_element(cls, elem) -> "EMaterials":
         """

@@ -1,3 +1,5 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
+
 import pytest
 import elsa
 
@@ -51,3 +53,10 @@ def test_CylindricalMeshTally():
     assert len(tally.filters[0].mesh.r_grid) == 2
     assert len(tally.filters[0].mesh.phi_grid) == 2
     assert len(tally.filters[0].mesh.z_grid) == 2
+
+def test_EnergyAndCellTally():
+    tally = elsa.TallyManager.EnergyAndCellTally(["flux"], [1e-5, 2.e+7], elsa.openmc.Cell())
+    assert isinstance(tally, elsa.openmc.Tally)
+    assert isinstance(tally.filters[0], elsa.openmc.CellFilter)
+    assert isinstance(tally.filters[1], elsa.openmc.EnergyFilter)
+    assert len(tally.filters[1].bins) == 1

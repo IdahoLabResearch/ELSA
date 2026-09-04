@@ -256,12 +256,46 @@ class TallyManager:
         return tally
 
     @staticmethod
-    def EnergyAndCell(
-        scores=["flux"], energyGroups=EnergyGroups.default, cell=None, 
+    def EnergyAndCellTally(
+        scores=["flux"], energyGroups=EnergyGroups.default, cell=None, additional_filters=[],
     ):
+        """
+        Create a tally filtered by both energy groups and a specific cell.
+ 
+        Combines :meth:`EnergyTally` and :meth:`CellTally` into a single
+        tally with both an energy filter and a cell filter attached.
+ 
+        Parameters
+        ----------
+        scores : list of str, optional
+            Scoring functions to be tallied.  Defaults to ``["flux"]``.
+        energyGroups : array_like, optional
+            Sequence defining the energy bin boundaries (in eV).  If omitted,
+            :data:`EnergyGroups.default` is used.
+        cell : :class:`openmc.Cell` or int, optional
+            The cell (or cell ID) to which the tally will be limited.  This
+            argument must be provided; otherwise ``openmc.CellFilter`` will
+            raise an error.
+        additional_filters : list of :class:`openmc.Filter`, optional
+            Extra filters to attach in addition to the energy and cell filters.
+ 
+        Returns
+        -------
+        openmc.Tally
+            Tally with an :class:`openmc.CellFilter` for the specified ``cell``,
+            an :class:`openmc.EnergyFilter` configured with the supplied
+            ``energyGroups``, and any ``additional_filters`` attached.
+ 
+        Raises
+        ------
+        TypeError
+            If ``cell`` is ``None`` or not a valid ``openmc.Cell`` / integer ID.
+        ValueError
+            If ``energyGroups`` does not contain at least two values.
+        """
         tally = openmc.Tally()
         cellFilter = openmc.CellFilter(cell)
         energyFilter = openmc.EnergyFilter(energyGroups)
-        tally.filters = [cellFilter, energyFilter]
+        tally.filters = [cellFilter, energyFilter, *additional_filters]
         tally.scores = scores
         return tally

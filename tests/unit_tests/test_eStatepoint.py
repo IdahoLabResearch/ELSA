@@ -1,3 +1,5 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
+
 import pytest
 import elsa
 from unittest.mock import patch
@@ -8,11 +10,21 @@ from unittest.mock import patch
 def statepoint():
     return elsa.EStatePoint("tests/unit_tests/estatepoint.h5")
 
+@pytest.fixture
+def statepoint2():
+    return elsa.EStatePoint("tests/unit_tests/estatepoint2.h5")
 
 # ************************************************************************ Tests.
 def test_print_tallies_infos(statepoint):
     with patch("builtins.print"):
         statepoint.print_tallies_infos()
+
+
+def test_get_scalar_value(statepoint2):
+    result = statepoint2.get_scalar_value(2)
+    assert isinstance(result, dict)
+    assert isinstance(result["mean"], float)
+    assert isinstance(result["std. dev."], float)
 
 
 def test_get_energy_values(statepoint):

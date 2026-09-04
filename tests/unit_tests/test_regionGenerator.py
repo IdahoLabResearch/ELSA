@@ -1,3 +1,5 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
+
 import pytest
 import elsa
 from _misc import *
@@ -148,6 +150,18 @@ def test_Box():
     assert_YZvectors(region, 1.0, [True, True, True, True])
     assert_XYZvectors(region, 1.0, [True, True, True, True, True, True, True, True])
 
+def test_BoxParametric():
+    region = elsa.RegionGenerator.BoxParametric(2.,2.,2.,(0.,0.,0.))
+    assert isinstance(region, elsa.openmc.Region)
+    surfaces = region.get_surfaces().values()
+    assert len(surfaces) == 6
+    assert_origin(region, True)
+    assert_monovectors(region, 1.0, [True, True, True, True, True, True])
+    assert_monovectors(region, 2.0, [False, False, False, False, False, False])
+    assert_XYvectors(region, 1.0, [True, True, True, True])
+    assert_XZvectors(region, 1.0, [True, True, True, True])
+    assert_YZvectors(region, 1.0, [True, True, True, True])
+    assert_XYZvectors(region, 1.0, [True, True, True, True, True, True, True, True])
 
 def test_OptionalBox():
     region = elsa.RegionGenerator.OptionalBox(-1.0, +1.0, -1.0, +1.0, -1.0, +1.0)
@@ -252,6 +266,52 @@ def test_ZRod():
         region, 1.0, [False, False, False, False, False, False, False, False]
     )
 
+def test_XRodParametric():
+    region = elsa.RegionGenerator.XRodParametric(1., 2., (0.,0.,0.))
+    assert isinstance(region, elsa.openmc.Region)
+    surfaces = region.get_surfaces().values()
+    assert len(surfaces) == 3
+    assert_origin(region, True)
+    assert_monovectors(region, 1.0, [True, True, True, True, True, True])
+    assert_monovectors(region, 2.0, [False, False, False, False, False, False])
+    assert_XYvectors(region, 1.0, [True, True, True, True])
+    assert_XZvectors(region, 1.0, [True, True, True, True])
+    assert_YZvectors(region, 1.0, [False, False, False, False])
+    assert_XYZvectors(
+        region, 1.0, [False, False, False, False, False, False, False, False]
+    )
+
+
+def test_YRod():
+    region = elsa.RegionGenerator.YRodParametric(1., 2., (0.,0.,0.))
+    assert isinstance(region, elsa.openmc.Region)
+    surfaces = region.get_surfaces().values()
+    assert len(surfaces) == 3
+    assert_origin(region, True)
+    assert_monovectors(region, 1.0, [True, True, True, True, True, True])
+    assert_monovectors(region, 2.0, [False, False, False, False, False, False])
+    assert_XYvectors(region, 1.0, [True, True, True, True])
+    assert_XZvectors(region, 1.0, [False, False, False, False])
+    assert_YZvectors(region, 1.0, [True, True, True, True])
+    assert_XYZvectors(
+        region, 1.0, [False, False, False, False, False, False, False, False]
+    )
+
+
+def test_ZRod():
+    region = elsa.RegionGenerator.ZRodParametric(1., 2., (0.,0.,0.))
+    assert isinstance(region, elsa.openmc.Region)
+    surfaces = region.get_surfaces().values()
+    assert len(surfaces) == 3
+    assert_origin(region, True)
+    assert_monovectors(region, 1.0, [True, True, True, True, True, True])
+    assert_monovectors(region, 2.0, [False, False, False, False, False, False])
+    assert_XYvectors(region, 1.0, [False, False, False, False])
+    assert_XZvectors(region, 1.0, [True, True, True, True])
+    assert_YZvectors(region, 1.0, [True, True, True, True])
+    assert_XYZvectors(
+        region, 1.0, [False, False, False, False, False, False, False, False]
+    )
 
 def test_Rod():
     region = elsa.RegionGenerator.Rod(-0.05, -0.05, -0.05, 1.1, 1.1, 1.1, 0.1)

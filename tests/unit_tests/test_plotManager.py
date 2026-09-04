@@ -1,3 +1,5 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
+
 import pytest
 import elsa
 
@@ -56,3 +58,15 @@ def test_x_plot(ematerials_init):
     assert plot.origin == (0.0, 0.0, 0.0)
     assert plot.basis == "yz"
     assert plot.width == (10, 10)
+
+
+def test_solid_plot(ematerials_init):
+    colors = ematerials_init.get_colors()
+    plot = elsa.PlotManager.solid_plot(colors, opaque_domains=None)
+    assert isinstance(plot, elsa.openmc.SolidRayTracePlot)
+
+
+def test_solid_plot_error(ematerials_init):
+    colors = ematerials_init.get_colors()
+    with pytest.raises(ValueError, match="diffuse_fraction must be between 0 and 1, got -1."):
+        elsa.PlotManager.solid_plot(colors, diffuse_fraction=-1.)

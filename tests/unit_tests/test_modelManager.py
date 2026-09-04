@@ -1,3 +1,5 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
+
 import pytest
 import elsa
 import xml.etree.ElementTree as ET

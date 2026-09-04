@@ -305,3 +305,83 @@ class PlotManager:
         yl = ylim[1] - ylim[0]
         zl = zlim[1] - zlim[0]
         return PlotManager.yz_plot(colors, x0, y0, z0, yl, zl, res, overlap)
+
+    @staticmethod
+    def solid_plot(
+        colors,
+        pixels=(1200, 1200),
+        look_at=(0., 0., 0.),
+        camera_position=(1., 1., 1.),
+        light_position=(1., 2., 2.),
+        horizontal_field_of_view = 70.,
+        diffuse_fraction=0.1,
+        opaque_domains=[]
+    ) -> openmc.Plot:
+        """
+        Create a Phong-shaded, 3-D solid ray-traced plot.
+ 
+        Builds an :class:`openmc.SolidRayTracePlot`, which renders geometry
+        by tracing camera rays through the model (the same ray-tracing
+        machinery used for particle transport) and shading surfaces with a
+        Phong lighting model, rather than voxelizing the geometry.
+ 
+        Parameters
+        ----------
+        colors : dict
+            Mapping from material identifiers (``Cell``, ``Material``, name,
+            or ID) to RGB colour tuples.
+        pixels : tuple of int, optional
+            Number of pixels in each direction of the rendered image.
+            Default is ``(1200, 1200)``.
+        look_at : tuple of float, optional
+            Point in 3D space that the center of the camera's image points
+            to. Default is ``(0., 0., 0.)``.
+        camera_position : tuple of float, optional
+            Position of the camera in 3D space. Default is ``(1., 1., 1.)``.
+        light_position : tuple of float, optional
+            Position of the light source in 3D space. If not supplied,
+            OpenMC defaults to placing the light at the camera position.
+            Default here is ``(1., 2., 2.)``.
+        horizontal_field_of_view : float, optional
+            Horizontal field of view of the camera, in degrees. Default is
+            ``70.0``.
+        diffuse_fraction : float, optional
+            Fraction of lighting that is diffuse (non-directional), between
+            ``0`` and ``1``. Default is ``0.1`` (10% ambient lighting).
+        opaque_domains : list, optional
+            List of domains (cells or materials) to render as fully opaque
+            rather than allowing transparency. Default is an empty list.
+ 
+        Returns
+        -------
+        openmc.SolidRayTracePlot
+            A fully configured solid ray-traced plot instance.
+ 
+        Raises
+        ------
+        TypeError
+            If ``colors`` is not a dictionary.
+        ValueError
+            If ``diffuse_fraction`` is not between ``0`` and ``1``.
+        """
+        if not 0.0 <= diffuse_fraction <= 1.0:
+            raise ValueError(
+                f"diffuse_fraction must be between 0 and 1, got {diffuse_fraction}"
+            )
+        if opaque_domains is None:
+            opaque_domains = []
+ 
+        plot = openmc.SolidRayTracePlot()
+        plot.color_by = "material"
+        plot.colors = colors
+        plot.pixels = pixels
+        plot.horizontal_field_of_view = horizontal_field_of_view
+        plot.camera_position = camera_position
+        plot.look_at = look_at
+        # optional. defaults to camera_position
+        plot.light_position = light_position
+        # controls ambient lighting. Defaults to 10%
+        plot.diffuse_fraction = diffuse_fraction
+        plot.opaque_domains = opaque_domains
+        return plot
+

@@ -83,12 +83,46 @@ class EStatePoint(openmc.StatePoint):
                 f"{id:4d} - {tally.name:30s} : {[type(element) for element in tally.filters]} {tally.scores}"
             )
 
-    def get_scalar_value(self, tally_index: int):
-        tally = self.tallies[tally_index]
+    def get_scalar_value(self, tally_index: int) -> dict:
+        """
+        Retrieve the mean and standard deviation of a scalar (single-bin) tally.
+ 
+        Intended for tallies with no filters (or filters/nuclides/scores that
+        collapse to exactly one row), e.g. a single reaction rate or flux
+        integral. For tallies with multiple bins (energy, mesh, multiple
+        nuclides/scores, etc.), use :meth:`get_energy_values` or
+        :meth:`get_mesh_values` instead.
+ 
+        Parameters
+        ----------
+        tally_index : int
+            The identifier of the tally (as used in ``self.tallies``).
+ 
+        Returns
+        -------
+        dict
+            Dictionary with keys ``'mean'`` and ``'std. dev.'``.
+ 
+        Raises
+        ------
+        KeyError
+            If ``tally_index`` does not correspond to an existing tally.
+        AssertionError
+            If the tally does not resolve to exactly one row (i.e. it is not
+            actually scalar).
+        """
+        tally:openmc.Tally = self.tallies[tally_index]
         df = tally.get_pandas_dataframe()
+        assert len(df) == 1, (
+            f"Tally {tally_index} has {len(df)} rows; get_scalar_value() "
+            "expects a scalar (single-row) tally."
+        )
         result = {}
-        result["mean"] = df.at[0, "mean"]
-        result["std. dev."] = df.at[0, "std. dev."]
+        # Bracket indexing (rather than .at) transparently handles both
+        # flat columns and the MultiIndex columns get_pandas_dataframe()
+        # produces when filters/nuclides/scores are present.
+        result["mean"] = df["mean"].iloc[0]
+        result["std. dev."] = df["std. dev."].iloc[0]
         return result
 
     def get_energy_values(self, tally_index: int, normalisation=None):
@@ -134,7 +168,7 @@ class EStatePoint(openmc.StatePoint):
             point.
         """
         assert normalisation in [None, "lethargy", "energy"]
-        tally = self.tallies[tally_index]
+        tally:openmc.Tally = self.tallies[tally_index]
         df = tally.get_pandas_dataframe()
         other_filters = [
             column

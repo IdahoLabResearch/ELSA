@@ -457,6 +457,37 @@ class RegionGenerator:
         origin: tuple = (0.,0.,0.),
         ids_surface=(None, None, None, None, None, None),
     ) -> openmc.Region:
+        """
+        Create a box-shaped region centered at ``origin`` given side lengths.
+
+        Equivalent to :meth:`Box`, but specified via side lengths and a
+        centre point instead of explicit min/max bounds.
+
+        Parameters
+        ----------
+        xLength : float
+            Full extent of the box along x.
+        yLength : float
+            Full extent of the box along y.
+        zLength : float
+            Full extent of the box along z.
+        origin : tuple of three float, optional
+            Centre of the box, ``(x, y, z)``. Defaults to ``(0., 0., 0.)``.
+        ids_surface : tuple of six int or None, optional
+            Surface IDs for the six planes, forwarded to :meth:`Box` (default
+            is ``(None, None, None, None, None, None)``).
+
+        Returns
+        -------
+        openmc.Region
+            The box-shaped region defined by the specified geometry.
+
+        Raises
+        ------
+        AssertionError
+            Propagated from :meth:`Box` if ``len(ids_surface) != 6`` or any
+            length is non-positive.
+        """
         x0 = origin[0] - xLength/2
         x1 = origin[0] + xLength/2
         y0 = origin[1] - yLength/2
@@ -762,6 +793,35 @@ class RegionGenerator:
         origin: tuple = (0.,0.,0.),
         ids_surface=(None, None, None),
     ) -> openmc.Region:
+        """
+        Create a cylindrical rod aligned along the x-axis, centered at ``origin``.
+
+        Equivalent to :meth:`XRod`, but specified via total length and a
+        centre point instead of explicit min/max x-bounds.
+
+        Parameters
+        ----------
+        r : float, optional
+            Cylinder radius; must be positive (default ``1.0``).
+        xLength : float, optional
+            Full extent of the rod along x (default ``2.0``).
+        origin : tuple of three float, optional
+            Centre of the rod, ``(x, y, z)``. Defaults to ``(0., 0., 0.)``.
+        ids_surface : tuple of three int or None, optional
+            Surface IDs, forwarded to :meth:`XRod` (default
+            ``(None, None, None)``).
+
+        Returns
+        -------
+        openmc.Region
+            The region representing the cylindrical rod.
+
+        Raises
+        ------
+        AssertionError
+            Propagated from :meth:`XRod` if ``len(ids_surface) != 3``,
+            ``r <= 0`` or ``xLength <= 0``.
+        """
         x0 = origin[0] - xLength/2
         x1 = origin[0] + xLength/2
         y0 = origin[1]
@@ -775,6 +835,35 @@ class RegionGenerator:
         origin: tuple = (0.,0.,0.),
         ids_surface=(None, None, None),
     ) -> openmc.Region:
+        """
+        Create a cylindrical rod aligned along the y-axis, centered at ``origin``.
+
+        Equivalent to :meth:`YRod`, but specified via total length and a
+        centre point instead of explicit min/max y-bounds.
+
+        Parameters
+        ----------
+        r : float, optional
+            Cylinder radius; must be positive (default ``1.0``).
+        yLength : float, optional
+            Full extent of the rod along y (default ``2.0``).
+        origin : tuple of three float, optional
+            Centre of the rod, ``(x, y, z)``. Defaults to ``(0., 0., 0.)``.
+        ids_surface : tuple of three int or None, optional
+            Surface IDs, forwarded to :meth:`YRod` (default
+            ``(None, None, None)``).
+
+        Returns
+        -------
+        openmc.Region
+            The region representing the cylindrical rod.
+
+        Raises
+        ------
+        AssertionError
+            Propagated from :meth:`YRod` if ``len(ids_surface) != 3``,
+            ``r <= 0`` or ``yLength <= 0``.
+        """
         x0 = origin[0]
         y0 = origin[1] - yLength/2
         y1 = origin[1] + yLength/2
@@ -788,6 +877,35 @@ class RegionGenerator:
         origin: tuple = (0.,0.,0.),
         ids_surface=(None, None, None),
     ) -> openmc.Region:
+        """
+        Create a cylindrical rod aligned along the z-axis, centered at ``origin``.
+
+        Equivalent to :meth:`ZRod`, but specified via total length and a
+        centre point instead of explicit min/max z-bounds.
+
+        Parameters
+        ----------
+        r : float, optional
+            Cylinder radius; must be positive (default ``1.0``).
+        zLength : float, optional
+            Full extent of the rod along z (default ``2.0``).
+        origin : tuple of three float, optional
+            Centre of the rod, ``(x, y, z)``. Defaults to ``(0., 0., 0.)``.
+        ids_surface : tuple of three int or None, optional
+            Surface IDs, forwarded to :meth:`ZRod` (default
+            ``(None, None, None)``).
+
+        Returns
+        -------
+        openmc.Region
+            The region representing the cylindrical rod.
+
+        Raises
+        ------
+        AssertionError
+            Propagated from :meth:`ZRod` if ``len(ids_surface) != 3``,
+            ``r <= 0`` or ``zLength <= 0``.
+        """
         x0 = origin[0] 
         y0 = origin[1]
         z0 = origin[2] - zLength/2
@@ -2404,9 +2522,9 @@ class RegionGenerator:
         planes = []
         region = None
         for simplice in hull.simplices:
-            p1 = hull.points[hull.vertices[simplice[0]], :]
-            p2 = hull.points[hull.vertices[simplice[1]], :]
-            p3 = hull.points[hull.vertices[simplice[2]], :]
+            p1 = hull.points[simplice[0], :]
+            p2 = hull.points[simplice[1], :]
+            p3 = hull.points[simplice[2], :]
             if not _is_coplanar(p1, p2, p3, planes):
                 plane = _from_point(
                     p1,

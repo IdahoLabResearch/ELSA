@@ -1,3 +1,5 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
+
 import numpy as np
 import h5py
 
@@ -27,6 +29,36 @@ class EMGXS(dict):
         self[name] = source[name]
 
     def total_correction(self, name:str, correctionVector:np.ndarray, temperature:str="294K"):
+        """
+        Tune a material's total cross section by a per-group correction factor,
+        and adjust the P0 (zeroth-order) self-scatter term so that the moment-0
+        conservation identity sum_g'(scatter[g, g', order=0]) == total[g] - absorption[g]
+        is preserved. Absorption and all higher-order scattering moments (P1+)
+        are left untouched. Modifies the EMGXS instance in place.
+ 
+        DISCLAIMER
+        ----------
+        This method assumes the HDF5 'scatter_matrix' dataset is flattened using
+        the scatter_shape convention "[G][G'][Order]" (Order is the fastest-varying
+        / innermost dimension), which is the layout written by OpenMC's
+        `openmc.mgxs.Library.create_mg_library()` / `XSdata.set_scatter_matrix_mgxs()`
+        pipeline. It is NOT valid for data using the "[Order][G][G']" or
+        "[Order][G'][G]" conventions (Order outermost), which are also documented,
+        valid mgxs.h5 layouts. Verify `self[name]["attrs"]["scatter_shape"]` equals
+        "[G][G'][Order]" before calling this on a new/unfamiliar mgxs.h5 file.
+ 
+        Parameters
+        ----------
+        name : str
+            Name of the material to correct (e.g. "dome_water").
+        correctionVector : np.ndarray
+            Per-group multiplicative correction applied to the total cross
+            section. Length must equal the number of energy groups. Note the
+            vector is reversed (np.flip) before being applied, to align with
+            the mgxs.h5 group ordering (group 1 = fastest/highest-energy).
+        temperature : str
+            Temperature key to correct (e.g. "294K"). Defaults to "294K".
+        """
         node = self[name][temperature]
         # Read XS
         order = self[name]["attrs"]["order"]
