@@ -28,6 +28,9 @@ Regular Regions
     +----------------------+----------------------------------------------------------------------------------+
     | ``Box``              | A rectangular cuboid region.                                                     |
     +----------------------+----------------------------------------------------------------------------------+
+    | ``BoxParametric``    | A rectangular cuboid region centered at a given origin, defined by its side      |
+    |                      | lengths.                                                                         |
+    +----------------------+----------------------------------------------------------------------------------+
     | ``OptionalBox``      | A rectangular cuboid region with optional bounds, allowing the region to extend  |
     |                      | to infinity in any direction where boundaries are not specified.                 |
     +----------------------+----------------------------------------------------------------------------------+
@@ -42,6 +45,15 @@ Regular Regions
     | ``YRod``             | A cylinder segment parallel to the Y-axis.                                       |
     +----------------------+----------------------------------------------------------------------------------+
     | ``ZRod``             | A cylinder segment parallel to the Z-axis.                                       |
+    +----------------------+----------------------------------------------------------------------------------+
+    | ``XRodParametric``   | A cylinder segment parallel to the X-axis, centered at a given origin, defined   |
+    |                      | by its length.                                                                   |
+    +----------------------+----------------------------------------------------------------------------------+
+    | ``YRodParametric``   | A cylinder segment parallel to the Y-axis, centered at a given origin, defined   |
+    |                      | by its length.                                                                   |
+    +----------------------+----------------------------------------------------------------------------------+
+    | ``ZRodParametric``   | A cylinder segment parallel to the Z-axis, centered at a given origin, defined   |
+    |                      | by its length.                                                                   |
     +----------------------+----------------------------------------------------------------------------------+
     | ``Rod``              | A cylinder segment parallel to a given axis (similar to RCC in MCNP).            |
     +----------------------+----------------------------------------------------------------------------------+
@@ -155,6 +167,8 @@ Region Generator Based Regions
     | ``ZRectangles``      | Generate a list of ``ZRectangle`` regions.                                       |
     +----------------------+----------------------------------------------------------------------------------+
     | ``Boxes``            | Generate a list of ``Box`` regions.                                              |
+    +----------------------+----------------------------------------------------------------------------------+
+    | ``OptionalBoxes``    | Generate a list of ``OptionalBox`` regions.                                      |
     +----------------------+----------------------------------------------------------------------------------+
     | ``XLayers``          | Generate a list of ``XLayer`` regions.                                           |
     +----------------------+----------------------------------------------------------------------------------+

@@ -17,11 +17,13 @@ The :class:`TallyManager` has functions to quickly create tallies that are desig
     +---------------------------------+----------------------------------------------------------------------------------+
     | Function                        | Description                                                                      |
     +=================================+==================================================================================+
-    | ``CustomFilterTally``           | Create a tally with a custom list of filters.                                    |
+    | ``CustomFiltersTally``          | Create a tally with a custom list of filters.                                    |
     +---------------------------------+----------------------------------------------------------------------------------+
     | ``EnergyTally``                 | Create a tally with an energy filter based on provided energy groups.            |
     +---------------------------------+----------------------------------------------------------------------------------+
     | ``CellTally``                   | Create a tally with a cell filter based on a provided cell.                      |
+    +---------------------------------+----------------------------------------------------------------------------------+
+    | ``EnergyAndCellTally``          | Create a tally with a cell and energy filter based on a provided cell.           |
     +---------------------------------+----------------------------------------------------------------------------------+
     | ``RectilinearMeshTally``        | Create a tally with a rectilinear mesh filter based on provided inputs.          |
     +---------------------------------+----------------------------------------------------------------------------------+

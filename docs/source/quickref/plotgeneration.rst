@@ -30,3 +30,18 @@ The following functions are available:
     +----------------------+----------------------------------------------------------------------------------+
     | ``x_plot``           | Create a YZ basis plot based on a Z coordinate, with limits on the Y and Z axes. |
     +----------------------+----------------------------------------------------------------------------------+
+
+-------------
+3D Solid Plot
+-------------
+
+In addition to the 2D slice plots above, :class:`PlotManager` can generate a Phong-shaded, ray-traced 3D visualization of the geometry with the ``solid_plot`` function. This builds an ``openmc.SolidRayTracePlot``, which traces camera rays through the model using the same ray-tracing machinery as particle transport, rather than voxelizing the geometry. A camera position, a point to look at, and a list of domains (cells or materials) to render as opaque must be provided.
+
+.. code-block:: python
+
+    plot = elsa.PlotManager.solid_plot(
+        colors,
+        camera_position=(20.0, 20.0, 20.0),
+        look_at=(0.0, 0.0, 0.0),
+        opaque_domains=[cell1, cell2],
+    )

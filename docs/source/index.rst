@@ -29,4 +29,6 @@ Contents
    quickref/settings
    quickref/talliesandstatepoint
    quickref/plotgeneration
+   quickref/emgxs
+   quickref/trisomanager
    reference/index
