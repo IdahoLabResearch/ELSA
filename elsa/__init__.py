@@ -1,6 +1,6 @@
 # Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 """
 ELSA Initialization Module
