@@ -1,0 +1,26 @@
+# 38 - Boral (Aluminum 5% boron alloy)
+# The composition is for 5.0 wt% boron in an aluminum-boron alloy from KB alloys listed at http://www.matweb.com/search/DataSheet.aspx?MatGUID=2d8cc1b6af7f4747aec9dfdd65d4f97a.
+
+from elsa import EMaterial
+
+m38 = EMaterial(name="Boral (Aluminum 5% boron alloy)", color=(249, 14, 249))
+m38.set_density("g/cm3", 2.600000)
+m38.add_nuclide("B10", 2.321621e-02)
+m38.add_nuclide("B11", 9.344815e-02)
+m38.add_nuclide("Na23", 5.487441e-03)
+m38.add_nuclide("Al27", 8.679792e-01)
+m38.add_nuclide("Si28", 1.657026e-03)
+m38.add_nuclide("Si29", 8.417820e-05)
+m38.add_nuclide("Si30", 5.555582e-05)
+m38.add_nuclide("K39", 6.018152e-03)
+m38.add_nuclide("K40", 7.550270e-07)
+m38.add_nuclide("K41", 4.343148e-04)
+m38.add_nuclide("Ti46", 2.174314e-05)
+m38.add_nuclide("Ti47", 1.960836e-05)
+m38.add_nuclide("Ti48", 1.942914e-04)
+m38.add_nuclide("Ti49", 1.425823e-05)
+m38.add_nuclide("Ti50", 1.365206e-05)
+m38.add_nuclide("Fe54", 7.922385e-05)
+m38.add_nuclide("Fe56", 1.243645e-03)
+m38.add_nuclide("Fe57", 2.872119e-05)
+m38.add_nuclide("Fe58", 3.822263e-06)

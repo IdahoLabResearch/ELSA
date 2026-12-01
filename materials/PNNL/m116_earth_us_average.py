@@ -1,0 +1,38 @@
+# 116 - Earth, U.S. Average
+# Weight fractions based on Table 11.7 of Principles of Radiation Shielding by A.B. Chilton, J.K. Shultis, and R.E. Faw, Prentise-Hall, 1984.
+# Density same as for typical western U.S. earth adjusted to 5.5 to match correction in the MCNP Primer (LA-UR-09-0380, Criticality Calculations with MCNP5: A Primer by R. Brewer, LANL, Jan 2009).
+
+from elsa import EMaterial
+
+m116 = EMaterial(name="Earth, U.S. Average", color=(144, 10, 142))
+m116.set_density("g/cm3", 1.520000)
+m116.add_nuclide("O16", 6.689744e-01)
+m116.add_nuclide("O17", 2.548295e-04)
+m116.add_nuclide("O18", 1.374738e-03)
+m116.add_nuclide("Na23", 5.578000e-03)
+m116.add_nuclide("Mg24", 9.030137e-03)
+m116.add_nuclide("Mg25", 1.143200e-03)
+m116.add_nuclide("Mg26", 1.258663e-03)
+m116.add_nuclide("Al27", 5.307300e-02)
+m116.add_nuclide("Si28", 1.859815e-01)
+m116.add_nuclide("Si29", 9.448005e-03)
+m116.add_nuclide("Si30", 6.235482e-03)
+m116.add_nuclide("K39", 7.137042e-03)
+m116.add_nuclide("K40", 8.954010e-07)
+m116.add_nuclide("K41", 5.150622e-04)
+m116.add_nuclide("Ca40", 2.584835e-02)
+m116.add_nuclide("Ca42", 1.725161e-04)
+m116.add_nuclide("Ca43", 3.599640e-05)
+m116.add_nuclide("Ca44", 5.562110e-04)
+m116.add_nuclide("Ca46", 1.066560e-06)
+m116.add_nuclide("Ca48", 4.986168e-05)
+m116.add_nuclide("Ti46", 1.657425e-04)
+m116.add_nuclide("Ti47", 1.494696e-04)
+m116.add_nuclide("Ti48", 1.481035e-03)
+m116.add_nuclide("Ti49", 1.086869e-04)
+m116.add_nuclide("Ti50", 1.040662e-04)
+m116.add_nuclide("Mn55", 2.720000e-04)
+m116.add_nuclide("Fe54", 1.230372e-03)
+m116.add_nuclide("Fe56", 1.931422e-02)
+m116.add_nuclide("Fe57", 4.460495e-04)
+m116.add_nuclide("Fe58", 5.936100e-05)

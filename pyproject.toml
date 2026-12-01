@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elsa"
+authors = [
+    {name = "Paul Ferney", email = "paul.ferney@inl.gov"},
+]
+description = "ELSA"
+dynamic = ["version"]
+requires-python = ">=3.11"
+dependencies = [
+    "openmc",
+    "shapely"
+]
+
+[project.optional-dependencies]
+docs = ["sphinx", "sphinxcontrib-katex", "sphinx-numfig", "sphinx-rtd-theme"]
+test = ["black", "pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+include = ['elsa*']
+exclude = ['tests*']
+
+[tool.setuptools_scm]

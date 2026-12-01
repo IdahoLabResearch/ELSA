@@ -1,0 +1,405 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material color="255 40 40" depletable="true" id="1" name="uo2" temperature="300.0">
+      <density units="g/cm3" value="10.307"/>
+      <nuclide ao="0.045" name="U235"/>
+      <nuclide ao="0.955" name="U238"/>
+      <nuclide ao="2.0" name="O16"/>
+    </material>
+    <material color="204 204 204" id="2" name="zircaloy4">
+      <density units="g/cm3" value="6.55"/>
+      <nuclide ao="0.5038498499999999" name="Zr90"/>
+      <nuclide ao="0.10987745999999998" name="Zr91"/>
+      <nuclide ao="0.16794995000000001" name="Zr92"/>
+      <nuclide ao="0.17020234" name="Zr94"/>
+      <nuclide ao="0.027420399999999998" name="Zr96"/>
+      <nuclide ao="0.00016490000000000002" name="Sn112"/>
+      <nuclide ao="0.0001122" name="Sn114"/>
+      <nuclide ao="5.78e-05" name="Sn115"/>
+      <nuclide ao="0.0024718" name="Sn116"/>
+      <nuclide ao="0.0013056" name="Sn117"/>
+      <nuclide ao="0.0041174" name="Sn118"/>
+      <nuclide ao="0.0014603" name="Sn119"/>
+      <nuclide ao="0.0055386" name="Sn120"/>
+      <nuclide ao="0.0007871000000000001" name="Sn122"/>
+      <nuclide ao="0.0009843" name="Sn124"/>
+      <nuclide ao="0.00014028" name="Fe54"/>
+      <nuclide ao="0.0022020959999999997" name="Fe56"/>
+      <nuclide ao="5.0855999999999996e-05" name="Fe57"/>
+      <nuclide ao="6.767999999999999e-06" name="Fe58"/>
+      <nuclide ao="5.6485e-05" name="Cr50"/>
+      <nuclide ao="0.001089257" name="Cr52"/>
+      <nuclide ao="0.00012351299999999998" name="Cr53"/>
+      <nuclide ao="3.0745e-05" name="Cr54"/>
+    </material>
+    <material color="40 40 255" id="3" name="water">
+      <density units="g/cm3" value="0.76"/>
+      <nuclide ao="2.0" name="H1"/>
+      <nuclide ao="1.0" name="O16"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+    <material color="226 255 255" id="4" name="void">
+      <density units="sum"/>
+      <nuclide ao="1e-15" name="O16"/>
+    </material>
+    <material color="100 100 100" id="5" name="steel">
+      <density units="g/cm3" value="7.9"/>
+      <nuclide name="Fe54" wo="0.037455456028548634"/>
+      <nuclide name="Fe56" wo="0.6097206926880071"/>
+      <nuclide name="Fe57" wo="0.014332965567424374"/>
+      <nuclide name="Fe58" wo="0.0019408857160199222"/>
+      <nuclide name="Cr50" wo="0.008347373245436626"/>
+      <nuclide name="Cr52" wo="0.1673987247026918"/>
+      <nuclide name="Cr53" wo="0.01934717363735037"/>
+      <nuclide name="Cr54" wo="0.004906728414521229"/>
+      <nuclide name="Ni58" wo="0.07055759056141939"/>
+      <nuclide name="Ni60" wo="0.028114761044191038"/>
+      <nuclide name="Ni61" wo="0.0012425270395615457"/>
+      <nuclide name="Ni62" wo="0.004026563418661528"/>
+      <nuclide name="Ni64" wo="0.0010585579361665034"/>
+      <nuclide name="Mn55" wo="0.02"/>
+      <nuclide name="Si28" wo="0.009187351728283676"/>
+      <nuclide name="Si29" wo="0.0004831750292786396"/>
+      <nuclide name="Si30" wo="0.00032947324243768423"/>
+      <nuclide name="C0" wo="0.0008"/>
+      <nuclide name="P31" wo="0.00045"/>
+      <nuclide name="S32" wo="0.0002843058324248275"/>
+      <nuclide name="S33" wo="2.309645813262106e-06"/>
+      <nuclide name="S34" wo="1.3335457202628067e-05"/>
+      <nuclide name="S36" wo="4.9064559282261095e-08"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" name="fuel_pin/fuel" region="-3 1 -2" universe="3" />
+    <cell id="2" material="4" name="fuel_pin/gap" region="-6 4 -5 ~(-3 1 -2)" universe="3" />
+    <cell id="3" material="2" name="fuel_pin/clad" region="-7 22 -23 ~(-6 4 -5)" universe="3" />
+    <cell id="4" material="3" name="fuel_pin/water" region="~(-7 22 -23)" universe="3" />
+    <cell id="5" material="3" name="channel/water" region="-8 22 -23" universe="4" />
+    <cell id="6" material="2" name="channel/clad" region="-9 22 -23 ~(-8 22 -23)" universe="4" />
+    <cell id="7" material="3" name="channel/water" region="~(-9 22 -23)" universe="4" />
+    <cell id="8" material="3" universe="2" />
+    <cell id="9" material="1" name="grid_fuel_pin/fuel" region="-3 1 -2" universe="6" />
+    <cell id="10" material="4" name="grid_fuel_pin/gap" region="-6 4 -5 ~(-3 1 -2)" universe="6" />
+    <cell id="11" material="2" name="grid_fuel_pin/clad" region="-7 22 -23 ~(-6 4 -5)" universe="6" />
+    <cell id="12" material="2" name="grid_fuel_pin/water" region="~(-7 22 -23)" universe="6" />
+    <cell id="13" material="3" name="grid_channel/water" region="-8 22 -23" universe="7" />
+    <cell id="14" material="2" name="grid_channel/clad" region="-9 22 -23 ~(-8 22 -23)" universe="7" />
+    <cell id="15" material="2" name="grid_channel/water" region="~(-9 22 -23)" universe="7" />
+    <cell fill="1" id="16" name="assembly/layer01" region="-10" universe="9" />
+    <cell fill="5" id="17" name="assembly/grid01" region="-11 10" universe="9" />
+    <cell fill="1" id="18" name="assembly/layer02" region="-12 11" universe="9" />
+    <cell fill="5" id="19" name="assembly/grid02" region="-13 12" universe="9" />
+    <cell fill="1" id="20" name="assembly/layer03" region="-14 13" universe="9" />
+    <cell fill="5" id="21" name="assembly/grid03" region="-15 14" universe="9" />
+    <cell fill="1" id="22" name="assembly/layer04" region="-16 15" universe="9" />
+    <cell fill="5" id="23" name="assembly/grid04" region="-17 16" universe="9" />
+    <cell fill="1" id="24" name="assembly/layer05" region="-18 17" universe="9" />
+    <cell fill="5" id="25" name="assembly/grid05" region="-19 18" universe="9" />
+    <cell fill="1" id="26" name="assembly/layer06" region="-20 19" universe="9" />
+    <cell fill="5" id="27" name="assembly/grid06" region="-21 20" universe="9" />
+    <cell fill="1" id="28" name="assembly/layer07" region="21" universe="9" />
+    <cell fill="2" id="29" name="assembly" region="10 ~(-11 10) ~(-12 11) ~(-13 12) ~(-14 13) ~(-15 14) ~(-16 15) ~(-17 16) ~(-18 17) ~(-19 18) ~(-20 19) ~(-21 20) -21" universe="9" />
+    <cell fill="8" id="30" region="-142 22 -23" universe="10" />
+    <cell fill="2" id="31" region="~(-142 22 -23)" universe="10" />
+    <cell id="32" material="3" region="-142 25 -26" universe="11" />
+    <cell id="33" material="5" region="-29 25 -28 ~(-142 25 -26)" universe="11" />
+    <cell id="34" material="3" region="((42 -41 -40 -39 -38 -37 -36) | ((~(-37 -36) -35 -34 -33 -37 -32) | (-31 -37 -30 ~(-37 -32))) | (~~(42 -41) -43) | (~~(-37 -30) -44)) ~(-29 25 -28)" universe="11" />
+    <cell id="35" material="5" region="((69 -68 -67 -66) | ((~(-67 -66) 65 -64 -67 -63) | ((~(-67 -63) 62 -61 -60 -59 -67 -58) | ((-57 -56 -55 ~(-60 -59)) | ((-64 -67 -54 ~(-67 -58)) | ((~(-67 -54) 53 -52 -57 -67 -51) | ((~(-67 -51) 50 -49 -48 -67 -47) | (-46 -45 ~(-49 -48)))))))) | (~~(69 -68) -70) | (~~(-67 -47) -71)) ~((42 -41 -40 -39 -38 -37 -36) | ((~(-37 -36) -35 -34 -33 -37 -32) | (-31 -37 -30 ~(-37 -32))) | (~~(42 -41) -43) | (~~(-37 -30) -44))" universe="11" />
+    <cell id="36" material="4" region="~((69 -68 -67 -66) | ((~(-67 -66) 65 -64 -67 -63) | ((~(-67 -63) 62 -61 -60 -59 -67 -58) | ((-57 -56 -55 ~(-60 -59)) | ((-64 -67 -54 ~(-67 -58)) | ((~(-67 -54) 53 -52 -57 -67 -51) | ((~(-67 -51) 50 -49 -48 -67 -47) | (-46 -45 ~(-49 -48)))))))) | (~~(69 -68) -70) | (~~(-67 -47) -71))" universe="11" />
+    <cell id="37" material="3" region="((76 -72 -78 -73) | (74 -75 -78 ~(-78 -73))) 83" universe="12" />
+    <cell id="38" material="5" region="((76 -77 -78 -79) | (~(-78 -79) 80 -81 -82 -78)) 83 ~(((76 -72 -78 -73) | (74 -75 -78 ~(-78 -73))) 83)" universe="12" />
+    <cell id="39" material="4" region="~(((76 -77 -78 -79) | (~(-78 -79) 80 -81 -82 -78)) 83)" universe="12" />
+    <cell id="40" material="3" region="((88 -84 -90 -85) | (86 -87 -90 ~(-90 -85))) 83" universe="13" />
+    <cell id="41" material="5" region="((88 -89 -90 -91) | (~(-90 -91) 92 -93 -94 -90)) 83 ~(((88 -84 -90 -85) | (86 -87 -90 ~(-90 -85))) 83)" universe="13" />
+    <cell id="42" material="4" region="~(((88 -89 -90 -91) | (~(-90 -91) 92 -93 -94 -90)) 83)" universe="13" />
+    <cell id="43" material="3" region="((99 -95 -101 -96) | (97 -98 -101 ~(-101 -96))) 83" universe="14" />
+    <cell id="44" material="5" region="((99 -100 -101 -102) | (~(-101 -102) 103 -104 -105 -101)) 83 ~(((99 -95 -101 -96) | (97 -98 -101 ~(-101 -96))) 83)" universe="14" />
+    <cell id="45" material="4" region="~(((99 -100 -101 -102) | (~(-101 -102) 103 -104 -105 -101)) 83)" universe="14" />
+    <cell id="46" material="3" region="((110 -72 -112 -107) | (108 -109 -112 ~(-112 -107))) 117" universe="15" />
+    <cell id="47" material="5" region="((110 -77 -112 -113) | (~(-112 -113) 114 -115 -82 -112)) 117 ~(((110 -72 -112 -107) | (108 -109 -112 ~(-112 -107))) 117)" universe="15" />
+    <cell id="48" material="4" region="~(((110 -77 -112 -113) | (~(-112 -113) 114 -115 -82 -112)) 117)" universe="15" />
+    <cell id="49" material="3" region="((122 -84 -124 -119) | (120 -121 -124 ~(-124 -119))) 117" universe="16" />
+    <cell id="50" material="5" region="((122 -89 -124 -125) | (~(-124 -125) 126 -127 -94 -124)) 117 ~(((122 -84 -124 -119) | (120 -121 -124 ~(-124 -119))) 117)" universe="16" />
+    <cell id="51" material="4" region="~(((122 -89 -124 -125) | (~(-124 -125) 126 -127 -94 -124)) 117)" universe="16" />
+    <cell id="52" material="3" region="((133 -95 -135 -130) | (131 -132 -135 ~(-135 -130))) 117" universe="17" />
+    <cell id="53" material="5" region="((133 -100 -135 -136) | (~(-135 -136) 137 -138 -105 -135)) 117 ~(((133 -95 -135 -130) | (131 -132 -135 ~(-135 -130))) 117)" universe="17" />
+    <cell id="54" material="4" region="~(((133 -100 -135 -136) | (~(-135 -136) 137 -138 -105 -135)) 117)" universe="17" />
+    <cell fill="12" id="55" region="((76 -77 -78 -79) | (~(-78 -79) 80 -81 -82 -78)) 83" universe="18" />
+    <cell fill="13" id="56" region="((88 -89 -90 -91) | (~(-90 -91) 92 -93 -94 -90)) 83" universe="18" />
+    <cell fill="14" id="57" region="((99 -100 -101 -102) | (~(-101 -102) 103 -104 -105 -101)) 83" universe="18" />
+    <cell fill="15" id="58" region="((110 -77 -112 -113) | (~(-112 -113) 114 -115 -82 -112)) 117" universe="18" />
+    <cell fill="16" id="59" region="((122 -89 -124 -125) | (~(-124 -125) 126 -127 -94 -124)) 117" universe="18" />
+    <cell fill="17" id="60" region="((133 -100 -135 -136) | (~(-135 -136) 137 -138 -105 -135)) 117" universe="18" />
+    <cell fill="11" id="61" region="~(((76 -77 -78 -79) | (~(-78 -79) 80 -81 -82 -78)) 83) ~(((88 -89 -90 -91) | (~(-90 -91) 92 -93 -94 -90)) 83) ~(((99 -100 -101 -102) | (~(-101 -102) 103 -104 -105 -101)) 83) ~(((110 -77 -112 -113) | (~(-112 -113) 114 -115 -82 -112)) 117) ~(((122 -89 -124 -125) | (~(-124 -125) 126 -127 -94 -124)) 117) ~(((133 -100 -135 -136) | (~(-135 -136) 137 -138 -105 -135)) 117)" universe="18" />
+    <cell fill="10" id="62" translation="0.0 0.0 200.0" universe="19" />
+    <cell fill="19" id="63" name="main/core" region="-142 140 -141" universe="20" />
+    <cell fill="18" id="64" name="main/excore" region="~(-142 140 -141)" universe="20" />
+    <cell fill="20" id="65" region="143 -144 145 -146 147 -148" universe="21" />
+    <lattice id="1">
+      <pitch>1.26 1.26</pitch>
+      <outer>2</outer>
+      <dimension>17 17</dimension>
+      <lower_left>-10.71 -10.71</lower_left>
+      <universes>
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 4 3 3 4 3 3 4 3 3 3 3 3 
+3 3 3 4 3 3 3 3 3 3 3 3 3 4 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 4 3 3 4 3 3 4 3 3 4 3 3 4 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 4 3 3 4 3 3 4 3 3 4 3 3 4 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 4 3 3 4 3 3 4 3 3 4 3 3 4 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 4 3 3 3 3 3 3 3 3 3 4 3 3 3 
+3 3 3 3 3 4 3 3 4 3 3 4 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 </universes>
+    </lattice>
+    <lattice id="5">
+      <pitch>1.26 1.26</pitch>
+      <outer>2</outer>
+      <dimension>17 17</dimension>
+      <lower_left>-10.71 -10.71</lower_left>
+      <universes>
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 6 6 6 7 6 6 7 6 6 7 6 6 6 6 6 
+6 6 6 7 6 6 6 6 6 6 6 6 6 7 6 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 7 6 6 7 6 6 7 6 6 7 6 6 7 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 7 6 6 7 6 6 7 6 6 7 6 6 7 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 7 6 6 7 6 6 7 6 6 7 6 6 7 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 6 7 6 6 6 6 6 6 6 6 6 7 6 6 6 
+6 6 6 6 6 7 6 6 7 6 6 7 6 6 6 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 </universes>
+    </lattice>
+    <lattice id="8">
+      <pitch>21.5 21.5</pitch>
+      <outer>2</outer>
+      <dimension>15 15</dimension>
+      <lower_left>-161.25 -161.25</lower_left>
+      <universes>
+2 2 2 2 2 2 9 9 9 2 2 2 2 2 2 
+2 2 2 2 9 9 9 9 9 9 9 2 2 2 2 
+2 2 2 9 9 9 9 9 9 9 9 9 2 2 2 
+2 2 9 9 9 9 9 9 9 9 9 9 9 2 2 
+2 9 9 9 9 9 9 9 9 9 9 9 9 9 2 
+2 9 9 9 9 9 9 9 9 9 9 9 9 9 2 
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 
+2 9 9 9 9 9 9 9 9 9 9 9 9 9 2 
+2 9 9 9 9 9 9 9 9 9 9 9 9 9 2 
+2 2 9 9 9 9 9 9 9 9 9 9 9 2 2 
+2 2 2 9 9 9 9 9 9 9 9 9 2 2 2 
+2 2 2 2 9 9 9 9 9 9 9 2 2 2 2 
+2 2 2 2 2 2 9 9 9 2 2 2 2 2 2 </universes>
+    </lattice>
+    <surface coeffs="-183.6" id="1" type="z-plane" />
+    <surface coeffs="183.6" id="2" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.3975" id="3" type="z-cylinder" />
+    <surface coeffs="-184.1" id="4" type="z-plane" />
+    <surface coeffs="198.9" id="5" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.4125" id="6" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.475" id="7" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.5725" id="8" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.6125" id="9" type="z-cylinder" />
+    <surface coeffs="-180.0" id="10" type="z-plane" />
+    <surface coeffs="-175.0" id="11" type="z-plane" />
+    <surface coeffs="-108.0" id="12" type="z-plane" />
+    <surface coeffs="-103.0" id="13" type="z-plane" />
+    <surface coeffs="-36.0" id="14" type="z-plane" />
+    <surface coeffs="-31.0" id="15" type="z-plane" />
+    <surface coeffs="36.0" id="16" type="z-plane" />
+    <surface coeffs="41.0" id="17" type="z-plane" />
+    <surface coeffs="108.0" id="18" type="z-plane" />
+    <surface coeffs="113.0" id="19" type="z-plane" />
+    <surface coeffs="180.0" id="20" type="z-plane" />
+    <surface coeffs="185.0" id="21" type="z-plane" />
+    <surface coeffs="-185.6" id="22" type="z-plane" />
+    <surface coeffs="199.4" id="23" type="z-plane" />
+    <surface coeffs="10.0" id="25" type="z-plane" />
+    <surface coeffs="640.0" id="26" type="z-plane" />
+    <surface coeffs="650.0" id="28" type="z-plane" />
+    <surface coeffs="0.0 0.0 168.0" id="29" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 820.0 8.506944444444" id="30" type="z-cone" />
+    <surface coeffs="0.0 0.0 175.0" id="31" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 820.0 1.1962890625" id="32" type="z-cone" />
+    <surface coeffs="0.0 0.0 1710.0 0.027777777778" id="33" type="z-cone" />
+    <surface coeffs="1710.0" id="34" type="z-plane" />
+    <surface coeffs="0.0 0.0 180.0" id="35" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 820.0 0.385255648038" id="36" type="z-cone" />
+    <surface coeffs="820.0" id="37" type="z-plane" />
+    <surface coeffs="0.0 0.0 1610.0 0.027777777778" id="38" type="z-cone" />
+    <surface coeffs="1610.0" id="39" type="z-plane" />
+    <surface coeffs="0.0 0.0 185.0" id="40" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 -120.0 2.376736111111" id="41" type="z-cone" />
+    <surface coeffs="-120.0" id="42" type="z-plane" />
+    <surface coeffs="0.0 0.0 82.604166666667 202.604166666667" id="43" type="sphere" />
+    <surface coeffs="0.0 0.0 534.791666666667 285.208333333333" id="44" type="sphere" />
+    <surface coeffs="780.0" id="45" type="z-plane" />
+    <surface coeffs="0.0 0.0 205.0" id="46" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 830.0 12.5316" id="47" type="z-cone" />
+    <surface coeffs="0.0 0.0 1538.571428571429 0.054444444444" id="48" type="z-cone" />
+    <surface coeffs="1538.571428571429" id="49" type="z-plane" />
+    <surface coeffs="660.0" id="50" type="z-plane" />
+    <surface coeffs="0.0 0.0 830.0 1.384083044983" id="51" type="z-cone" />
+    <surface coeffs="0.0 0.0 440.0 1.0" id="52" type="z-cone" />
+    <surface coeffs="440.0" id="53" type="z-plane" />
+    <surface coeffs="0.0 0.0 830.0 1.0" id="54" type="z-cone" />
+    <surface coeffs="0.0 0.0 755.0 1.0" id="55" type="z-cone" />
+    <surface coeffs="755.0" id="56" type="z-plane" />
+    <surface coeffs="0.0 0.0 200.0" id="57" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 830.0 0.521604938272" id="58" type="z-cone" />
+    <surface coeffs="0.0 0.0 1535.0 0.04" id="59" type="z-cone" />
+    <surface coeffs="1535.0" id="60" type="z-plane" />
+    <surface coeffs="0.0 0.0 335.0 1.0" id="61" type="z-cone" />
+    <surface coeffs="335.0" id="62" type="z-plane" />
+    <surface coeffs="0.0 0.0 830.0 0.4225" id="63" type="z-cone" />
+    <surface coeffs="0.0 0.0 195.0" id="64" type="z-cylinder" />
+    <surface coeffs="-23.52" id="65" type="z-plane" />
+    <surface coeffs="0.0 0.0 830.0 0.046980328868" id="66" type="z-cone" />
+    <surface coeffs="830.0" id="67" type="z-plane" />
+    <surface coeffs="0.0 0.0 -130.0 3.018612540014" id="68" type="z-cone" />
+    <surface coeffs="-130.0" id="69" type="z-plane" />
+    <surface coeffs="0.0 0.0 83.950931630353 213.950931630353" id="70" type="sphere" />
+    <surface coeffs="0.0 0.0 491.71 338.29" id="71" type="sphere" />
+    <surface coeffs="0.0 1.0 1.0 0.0 -0.0 0.0 -0.0 -0.0 -1195.0 356606.25" id="72" type="quadric" />
+    <surface coeffs="-0.30769230769209477 0.6923076923079052 0.6923076923079052 0.0 -0.0 1.2246467991473532e-16 103.38461538454378 -0.0 -827.3076923079467 238473.8653846974" id="73" type="quadric" />
+    <surface coeffs="-1.0 0.0 6.123233995736766e-17 -317.99999999999994" id="74" type="plane" />
+    <surface coeffs="-0.02702702702723736 0.9729729729727626 0.9729729729727626 0.0 -0.0 1.2246467991473532e-16 17.189189189322885 -0.0 -1162.7027027024515 344624.351351255" id="75" type="quadric" />
+    <surface coeffs="-1.0 0.0 6.123233995736766e-17 -267.99999999999994" id="76" type="plane" />
+    <surface coeffs="0.0 1.0 1.0 0.0 -0.0 0.0 -0.0 -0.0 -1195.0 356381.25" id="77" type="quadric" />
+    <surface coeffs="-1.0 0.0 6.123233995736766e-17 -167.99999999999994" id="78" type="plane" />
+    <surface coeffs="-0.08896797153024916 0.9110320284697508 0.9110320284697508 0.0 -0.0 1.2246467991473532e-16 29.893238434163642 -0.0 -1088.6832740213522 322733.09608540917" id="79" type="quadric" />
+    <surface coeffs="-1.0 0.0 6.123233995736766e-17 -272.99999999999994" id="80" type="plane" />
+    <surface coeffs="-0.5 0.5 0.5 0.0 -0.0 1.2246467991473532e-16 272.99999999999994 -0.0 -597.5 141238.62500000003" id="81" type="quadric" />
+    <surface coeffs="0.0 1.0 1.0 0.0 -0.0 0.0 -0.0 -0.0 -1195.0 355781.25" id="82" type="quadric" />
+    <surface coeffs="1.0 1.0 0.0 -0.0 -0.0 -0.0 0.0 0.0 0.0 -32400.0" id="83" type="quadric" />
+    <surface coeffs="0.7500000000000164 0.25 1.0000000000000164 0.8660254037844481 0.0 -0.0 0.0 0.0 -1195.0000000000232 356606.25000000803" id="84" type="quadric" />
+    <surface coeffs="0.44230769230790534 -0.0576923076920951 0.6923076923079052 0.8660254037844386 1.0605752387249073e-16 -6.123233995736766e-17 -51.69230769227188 89.53370328349848 -827.3076923079467 238473.86538469742" id="85" type="quadric" />
+    <surface coeffs="0.49999999999999983 -0.8660254037844387 6.123233995736766e-17 -317.99999999999994" id="86" type="plane" />
+    <surface coeffs="0.7229729729727628 0.2229729729727623 0.9729729729727626 0.8660254037844386 1.0605752387249073e-16 -6.123233995736766e-17 -8.594594594661487 14.886274508410594 -1162.7027027024515 344624.3513512551" id="87" type="quadric" />
+    <surface coeffs="0.49999999999999983 -0.8660254037844387 6.123233995736766e-17 -267.99999999999994" id="88" type="plane" />
+    <surface coeffs="0.7500000000000164 0.25 1.0000000000000164 0.8660254037844481 0.0 -0.0 0.0 0.0 -1195.0000000000232 356381.25000000803" id="89" type="quadric" />
+    <surface coeffs="0.49999999999999983 -0.8660254037844387 6.123233995736766e-17 -167.99999999999994" id="90" type="plane" />
+    <surface coeffs="0.661032028469751 0.1610320284697505 0.9110320284697508 0.8660254037844386 1.0605752387249073e-16 -6.123233995736766e-17 -14.946619217081832 25.888303885371144 -1088.6832740213522 322733.09608540917" id="91" type="quadric" />
+    <surface coeffs="0.49999999999999983 -0.8660254037844387 6.123233995736766e-17 -272.99999999999994" id="92" type="plane" />
+    <surface coeffs="0.2500000000000001 -0.25000000000000033 0.5 0.8660254037844386 1.0605752387249073e-16 -6.123233995736766e-17 -136.49999999999997 236.42493523315179 -597.5 141238.625" id="93" type="quadric" />
+    <surface coeffs="0.7500000000000164 0.25 1.0000000000000164 0.8660254037844481 0.0 -0.0 0.0 0.0 -1195.0000000000232 355781.25000000803" id="94" type="quadric" />
+    <surface coeffs="0.7500000000000164 0.25 1.0000000000000164 -0.8660254037844481 -0.0 -0.0 0.0 0.0 -1195.0000000000232 356606.25000000803" id="95" type="quadric" />
+    <surface coeffs="0.4423076923079048 -0.057692307692094325 0.6923076923079052 -0.8660254037844392 -1.0605752387249065e-16 -6.123233995736771e-17 -51.692307692271925 -89.53370328349838 -827.3076923079467 238473.86538469742" id="96" type="quadric" />
+    <surface coeffs="0.5000000000000004 0.8660254037844384 6.123233995736766e-17 -317.99999999999994" id="97" type="plane" />
+    <surface coeffs="0.7229729729727622 0.22297297297276308 0.9729729729727626 -0.8660254037844392 -1.0605752387249065e-16 -6.123233995736771e-17 -8.59459459466143 -14.886274508410452 -1162.7027027024515 344624.3513512551" id="98" type="quadric" />
+    <surface coeffs="0.5000000000000004 0.8660254037844384 6.123233995736766e-17 -267.99999999999994" id="99" type="plane" />
+    <surface coeffs="0.7500000000000164 0.25 1.0000000000000164 -0.8660254037844481 -0.0 -0.0 0.0 0.0 -1195.0000000000232 356381.25000000803" id="100" type="quadric" />
+    <surface coeffs="0.5000000000000004 0.8660254037844384 6.123233995736766e-17 -167.99999999999994" id="101" type="plane" />
+    <surface coeffs="0.6610320284697504 0.1610320284697513 0.9110320284697508 -0.8660254037844392 -1.0605752387249065e-16 -6.123233995736771e-17 -14.946619217081832 -25.888303885371066 -1088.6832740213522 322733.0960854092" id="102" type="quadric" />
+    <surface coeffs="0.5000000000000004 0.8660254037844384 6.123233995736766e-17 -272.99999999999994" id="103" type="plane" />
+    <surface coeffs="0.24999999999999956 -0.24999999999999956 0.5 -0.8660254037844392 -1.0605752387249065e-16 -6.123233995736771e-17 -136.50000000000006 -236.4249352331516 -597.5 141238.625" id="104" type="quadric" />
+    <surface coeffs="0.7500000000000164 0.25 1.0000000000000164 -0.8660254037844481 -0.0 -0.0 0.0 0.0 -1195.0000000000232 355781.25000000803" id="105" type="quadric" />
+    <surface coeffs="-0.9411764705882353 0.058823529411764705 0.058823529411764705 -0.0 -0.0 -1.2246467991473532e-16 -222.11764705882345 -0.0 -70.29411764705884 7895.426470588244" id="107" type="quadric" />
+    <surface coeffs="1.0 0.0 6.123233995736766e-17 -142.99999999999994" id="108" type="plane" />
+    <surface coeffs="-0.5 0.5 0.5 -0.0 -0.0 -1.2246467991473532e-16 -142.99999999999991 -0.0 -597.5 168278.625" id="109" type="quadric" />
+    <surface coeffs="1.0 0.0 6.123233995736766e-17 -267.99999999999994" id="110" type="plane" />
+    <surface coeffs="1.0 0.0 6.123233995736766e-17 -117.99999999999994" id="112" type="plane" />
+    <surface coeffs="-0.0356633380887148 0.9643366619112852 0.9643366619112852 -0.0 -0.0 -1.2246467991473532e-16 -8.41654778893662 -0.0 -1152.382310983986 343777.63908691856" id="113" type="quadric" />
+    <surface coeffs="1.0 0.0 6.123233995736766e-17 -272.99999999999994" id="114" type="plane" />
+    <surface coeffs="-0.5 0.5 0.5 -0.0 -0.0 -1.2246467991473532e-16 -272.99999999999994 -0.0 -597.5 141238.62500000003" id="115" type="quadric" />
+    <surface coeffs="1.0 1.0 0.0 -0.0 -0.0 -0.0 0.0 0.0 0.0 -27225.0" id="117" type="quadric" />
+    <surface coeffs="-0.19117647058823517 -0.6911764705882356 0.058823529411764705 0.8660254037844386 -1.0605752387249073e-16 6.123233995736766e-17 111.05882352941171 -192.3595249817671 -70.29411764705884 7895.426470588244" id="119" type="quadric" />
+    <surface coeffs="-0.49999999999999983 0.8660254037844387 6.123233995736766e-17 -142.99999999999994" id="120" type="plane" />
+    <surface coeffs="0.2500000000000001 -0.25000000000000033 0.5 0.8660254037844386 -1.0605752387249073e-16 6.123233995736766e-17 71.49999999999996 -123.84163274117472 -597.5 168278.625" id="121" type="quadric" />
+    <surface coeffs="-0.49999999999999983 0.8660254037844387 6.123233995736766e-17 -267.99999999999994" id="122" type="plane" />
+    <surface coeffs="-0.49999999999999983 0.8660254037844387 6.123233995736766e-17 -117.99999999999994" id="124" type="plane" />
+    <surface coeffs="0.7143366619112853 0.21433666191128486 0.9643366619112852 0.8660254037844386 -1.0605752387249073e-16 6.123233995736766e-17 4.208273894468334 -7.288944197384907 -1152.382310983986 343777.63908691856" id="125" type="quadric" />
+    <surface coeffs="-0.49999999999999983 0.8660254037844387 6.123233995736766e-17 -272.99999999999994" id="126" type="plane" />
+    <surface coeffs="0.2500000000000001 -0.25000000000000033 0.5 0.8660254037844386 -1.0605752387249073e-16 6.123233995736766e-17 136.49999999999997 -236.42493523315179 -597.5 141238.625" id="127" type="quadric" />
+    <surface coeffs="-0.19117647058823573 -0.6911764705882348 0.058823529411764705 -0.8660254037844392 1.0605752387249065e-16 6.123233995736771e-17 111.05882352941182 192.35952498176692 -70.29411764705884 7895.426470588248" id="130" type="quadric" />
+    <surface coeffs="-0.5000000000000004 -0.8660254037844384 6.123233995736766e-17 -142.99999999999994" id="131" type="plane" />
+    <surface coeffs="0.24999999999999956 -0.24999999999999956 0.5 -0.8660254037844392 1.0605752387249065e-16 6.123233995736771e-17 71.50000000000003 123.84163274117462 -597.5 168278.625" id="132" type="quadric" />
+    <surface coeffs="-0.5000000000000004 -0.8660254037844384 6.123233995736766e-17 -267.99999999999994" id="133" type="plane" />
+    <surface coeffs="-0.5000000000000004 -0.8660254037844384 6.123233995736766e-17 -117.99999999999994" id="135" type="plane" />
+    <surface coeffs="0.7143366619112848 0.21433666191128564 0.9643366619112852 -0.8660254037844392 1.0605752387249065e-16 6.123233995736771e-17 4.20827389446832 7.2889441973848506 -1152.382310983986 343777.63908691856" id="136" type="quadric" />
+    <surface coeffs="-0.5000000000000004 -0.8660254037844384 6.123233995736766e-17 -272.99999999999994" id="137" type="plane" />
+    <surface coeffs="0.24999999999999956 -0.24999999999999956 0.5 -0.8660254037844392 1.0605752387249065e-16 6.123233995736771e-17 136.50000000000006 236.4249352331516 -597.5 141238.625" id="138" type="quadric" />
+    <surface coeffs="0.0" id="140" type="z-plane" />
+    <surface coeffs="400.0" id="141" type="z-plane" />
+    <surface coeffs="0.0 0.0 165.0" id="142" type="z-cylinder" />
+    <surface boundary="vacuum" coeffs="-300.0" id="143" type="x-plane" />
+    <surface boundary="vacuum" coeffs="300.0" id="144" type="x-plane" />
+    <surface boundary="vacuum" coeffs="-300.0" id="145" type="y-plane" />
+    <surface boundary="vacuum" coeffs="300.0" id="146" type="y-plane" />
+    <surface boundary="vacuum" coeffs="-200.0" id="147" type="z-plane" />
+    <surface boundary="vacuum" coeffs="1000.0" id="148" type="z-plane" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>1000</particles>
+    <batches>500</batches>
+    <inactive>10</inactive>
+    <source particle="neutron" strength="1.0" type="independent">
+      <space type="point">
+        <parameters>0.0 0.0 200.0</parameters>
+      </space>
+    </source>
+  </settings>
+  <plots>
+    <plot basis="xy" color_by="material" id="1" type="slice">
+      <pixels>3000 3000</pixels>
+      <origin>0.0 0.0 200.0</origin>
+      <width>600.0 600.0</width>
+      <color id="1" rgb="255 40 40" />
+      <color id="2" rgb="204 204 204" />
+      <color id="3" rgb="40 40 255" />
+      <color id="4" rgb="226 255 255" />
+      <color id="5" rgb="100 100 100" />
+    </plot>
+    <plot basis="xy" color_by="material" id="2" type="slice">
+      <pixels>3000 3000</pixels>
+      <origin>0.0 0.0 597.5</origin>
+      <width>600.0 600.0</width>
+      <color id="1" rgb="255 40 40" />
+      <color id="2" rgb="204 204 204" />
+      <color id="3" rgb="40 40 255" />
+      <color id="4" rgb="226 255 255" />
+      <color id="5" rgb="100 100 100" />
+    </plot>
+    <plot basis="xz" color_by="material" id="3" type="slice">
+      <pixels>3000 6000</pixels>
+      <origin>0.0 0.0 400.0</origin>
+      <width>600.0 1200.0</width>
+      <color id="1" rgb="255 40 40" />
+      <color id="2" rgb="204 204 204" />
+      <color id="3" rgb="40 40 255" />
+      <color id="4" rgb="226 255 255" />
+      <color id="5" rgb="100 100 100" />
+    </plot>
+    <plot basis="yz" color_by="material" id="4" type="slice">
+      <pixels>3000 6000</pixels>
+      <origin>0.0 0.0 400.0</origin>
+      <width>600.0 1200.0</width>
+      <color id="1" rgb="255 40 40" />
+      <color id="2" rgb="204 204 204" />
+      <color id="3" rgb="40 40 255" />
+      <color id="4" rgb="226 255 255" />
+      <color id="5" rgb="100 100 100" />
+    </plot>
+  </plots>
+<parameters>
+    <parameter id="1" name="name" value="" shape="1" />
+    <parameter id="2" name="fuel_temperature" value="300.0" shape="1" />
+    <parameter id="3" name="pitch" value="1.26" shape="1" />
+  </parameters>
+</model>

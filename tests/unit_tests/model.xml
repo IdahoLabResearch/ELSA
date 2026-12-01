@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <cross_sections>path/to/xs</cross_sections>
+    <material color="255 0 0" id="1" name="mat1" temperature="300.0" volume="1.0">
+      <density units="sum"/>
+    </material>
+    <material color="0 0 255" id="2" name="mat2">
+      <density units="g/cm3" value="1.0"/>
+      <nuclide ao="1.0" name="H1"/>
+      <nuclide name="H2" wo="1.0"/>
+      <sab name="c_H_in_H2O"/>
+      <isotropic>H1</isotropic>
+    </material>
+    <material cfg="Polyethylene_CH2.ncmat;temp=50C" color="0 0 0" id="3" temperature="323.15">
+      <density units="g/cm3" value="0.92"/>
+      <nuclide ao="0.66656284" name="H1"/>
+      <nuclide ao="0.00010382666666666666" name="H2"/>
+      <nuclide ao="0.3333333333333333" name="C0"/>
+    </material>
+    <material color="255 0 0" id="4" name="macromat">
+      <density units="macro" value="1.0"/>
+      <macroscopic name="macromat"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" name="cell1" region="-2 3 -4 1" temperature="300.0 400.0" universe="2" />
+    <cell id="2" material="1 2" name="cell2" region="2 3 -4" rotation="1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0" temperature="400.0" translation="0.0 0.0 1.0" universe="2" volume="10.0" />
+    <cell fill="1" id="3" name="cell3" region="-1" universe="2" />
+    <cell fill="4" id="4" name="cell4" region="5" universe="6" />
+    <cell fill="3" id="5" name="cell5" region="-5" universe="6" />
+    <cell fill="5" id="6" name="cell6" region="5" universe="6" />
+    <dagmc_universe filename="dagmc.h5" id="1" name="DAG"/>
+    <hex_lattice id="4" n_axial="2" n_rings="2">
+      <pitch>10.0 10.0</pitch>
+      <outer>2</outer>
+      <center>0.0 0.0 0.0</center>
+      <universes>
+ 2
+2 2
+ 2
+2 2
+ 2
+ 2
+2 2
+ 2
+2 2
+ 2</universes>
+    </hex_lattice>
+    <hex_lattice id="5" n_axial="2" n_rings="2" orientation="x">
+      <pitch>10.0</pitch>
+      <outer>2</outer>
+      <center>0.0 0.0 0.0</center>
+      <universes>
+ 2 2
+2 2 2
+ 2 2
+ 2 2
+2 2 2
+ 2 2</universes>
+    </hex_lattice>
+    <lattice id="3">
+      <pitch>10.0 10.0</pitch>
+      <outer>2</outer>
+      <dimension>1 1</dimension>
+      <lower_left>-5.0 -5.0 0.0</lower_left>
+      <universes>
+2 </universes>
+    </lattice>
+    <surface coeffs="0.0 0.0 0.0 0.1" id="1" type="sphere" />
+    <surface coeffs="0.0 0.0 0.0 1.0" id="2" type="sphere" />
+    <surface boundary="periodic" coeffs="-1.5" id="3" periodic_surface_id="4" type="x-plane" />
+    <surface boundary="periodic" coeffs="1.5" id="4" periodic_surface_id="3" type="x-plane" />
+    <surface coeffs="0.0" id="5" type="z-plane" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+  </settings>
+  <tallies>
+    <tally id="1">
+      <scores>flux</scores>
+    </tally>
+  </tallies>
+  <plots>
+    <plot basis="xy" color_by="cell" id="1" type="slice">
+      <pixels>400 400</pixels>
+      <origin>0.0 0.0 0.0</origin>
+      <width>4.0 4.0</width>
+    </plot>
+  </plots>
+<parameters>
+    <parameter id="1" name="param1" value="1" shape="1" />
+    <parameter id="2" name="param2" value="2.0" shape="1" />
+    <parameter id="3" name="param3" value="4.0 5.0 6.0" shape="3" />
+    <parameter id="4" name="param4" value="True" shape="1" />
+    <parameter id="5" value="False" shape="1" />
+    <parameter id="6" value="A String" shape="1" />
+    <parameter id="7" value="1.0 2.0 3.0 4.0 5.0 6.0" shape="2 3" />
+  </parameters>
+</model>

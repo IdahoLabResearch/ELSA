@@ -1,0 +1,33 @@
+# 406 - Zircaloy-4
+# http://www.matweb.com/search/DataSheet.aspx?MatGUID=e36a9590eb5945de94d89a35097b7faa
+
+from elsa import EMaterial
+
+m406 = EMaterial(name="Zircaloy-4", color=(209, 209, 209))
+m406.set_density("g/cm3", 6.560000)
+m406.add_nuclide("O16", 6.773507e-03)
+m406.add_nuclide("O17", 2.580203e-06)
+m406.add_nuclide("O18", 1.391951e-05)
+m406.add_nuclide("Cr50", 7.564653e-05)
+m406.add_nuclide("Cr52", 1.458768e-03)
+m406.add_nuclide("Cr53", 1.654126e-04)
+m406.add_nuclide("Cr54", 4.117469e-05)
+m406.add_nuclide("Fe54", 1.894951e-04)
+m406.add_nuclide("Fe56", 2.974668e-03)
+m406.add_nuclide("Fe57", 6.869805e-05)
+m406.add_nuclide("Fe58", 9.142449e-06)
+m406.add_nuclide("Zr90", 5.029495e-01)
+m406.add_nuclide("Zr91", 1.096811e-01)
+m406.add_nuclide("Zr92", 1.676498e-01)
+m406.add_nuclide("Zr94", 1.698982e-01)
+m406.add_nuclide("Zr96", 2.737140e-02)
+m406.add_nuclide("Sn112", 1.035670e-04)
+m406.add_nuclide("Sn114", 7.046827e-05)
+m406.add_nuclide("Sn115", 3.630184e-05)
+m406.add_nuclide("Sn116", 1.552437e-03)
+m406.add_nuclide("Sn117", 8.199944e-04)
+m406.add_nuclide("Sn118", 2.585972e-03)
+m406.add_nuclide("Sn119", 9.171552e-04)
+m406.add_nuclide("Sn120", 3.478570e-03)
+m406.add_nuclide("Sn122", 4.943456e-04)
+m406.add_nuclide("Sn124", 6.181989e-04)

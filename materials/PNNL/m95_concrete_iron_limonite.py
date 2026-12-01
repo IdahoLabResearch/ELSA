@@ -1,0 +1,35 @@
+# 95 - Concrete, Iron-limonite
+# Weight fractions from Tables 51.95 of Reactor Handbook, 2nd edition, Vol. 1, Materials, edited by C.R. Tipton, 1960.
+# Density = 4.27 for wet concrete and 4.3 to 4.5 g/cm3 for hardened concrete (Table 9.1.12-40 of Engineering Compendium on Radiation Shielding edited by R.G. Jaeger, Vol.2, Shielding Materials, Springer-Verlag, 1975.
+
+from elsa import EMaterial
+
+m95 = EMaterial(name="Concrete, Iron-limonite", color=(52, 120, 52))
+m95.set_density("g/cm3", 4.400000)
+m95.add_nuclide("H1", 1.819841e-02)
+m95.add_nuclide("H2", 2.093058e-06)
+m95.add_nuclide("O16", 4.115838e-01)
+m95.add_nuclide("O17", 1.567828e-04)
+m95.add_nuclide("O18", 8.458020e-04)
+m95.add_nuclide("Mg24", 2.383656e-03)
+m95.add_nuclide("Mg25", 3.017668e-04)
+m95.add_nuclide("Mg26", 3.322453e-04)
+m95.add_nuclide("Al27", 6.796617e-03)
+m95.add_nuclide("Si28", 1.685927e-02)
+m95.add_nuclide("Si29", 8.564642e-04)
+m95.add_nuclide("Si30", 5.652481e-04)
+m95.add_nuclide("S32", 1.086866e-03)
+m95.add_nuclide("S33", 8.581425e-06)
+m95.add_nuclide("S34", 4.862807e-05)
+m95.add_nuclide("S36", 1.144190e-07)
+m95.add_nuclide("Ca40", 5.411042e-02)
+m95.add_nuclide("Ca42", 3.611417e-04)
+m95.add_nuclide("Ca43", 7.535415e-05)
+m95.add_nuclide("Ca44", 1.164361e-03)
+m95.add_nuclide("Ca46", 2.232715e-06)
+m95.add_nuclide("Ca48", 1.043794e-04)
+m95.add_nuclide("Mn55", 1.068053e-02)
+m95.add_nuclide("Fe54", 2.767463e-02)
+m95.add_nuclide("Fe56", 4.344325e-01)
+m95.add_nuclide("Fe57", 1.003294e-02)
+m95.add_nuclide("Fe58", 1.335200e-03)

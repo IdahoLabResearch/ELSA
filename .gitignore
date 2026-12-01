@@ -1,0 +1,34 @@
+# .DS_Store
+.DS_Store
+
+# Visual Studio Code configuration files
+.vscode/
+
+# Python cache
+__pycache__
+
+# Python distribution
+elsa.egg-info/
+
+# Builds
+build/
+docs/**/generated/*
+
+# Runs
+runs/
+test_runs/
+
+# models options
+models/**/options.xml
+
+# Root garbage
+/*.xml
+/*.png
+/*.h5
+/*.vti
+
+# Tests
+.coverage
+
+# Debug
+debug/

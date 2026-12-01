@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material color="255 0 0" id="1">
+      <density units="sum"/>
+    </material>
+    <material color="0 0 255" id="2">
+      <density units="sum"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" name="cell1" region="-2 3 -4 1" universe="2" />
+    <cell id="2" material="2" name="cell2" region="2 3 -4" universe="2" />
+    <cell fill="1" id="3" name="cell3" region="-1" universe="2" />
+    <cell fill="4" id="4" name="cell4" region="5" universe="2" />
+    <cell fill="3" id="5" name="cell5" region="-5" universe="2" />
+    <cell fill="5" id="6" name="cell6" region="5" universe="2" />
+    <dagmc_universe filename="dagmc.h5" id="1" />
+    <hex_lattice id="4" n_axial="2" n_rings="1">
+      <pitch>10.0 10.0</pitch>
+      <outer>2</outer>
+      <center>0.0 0.0 0.0</center>
+      <universes>
+2
+2</universes>
+    </hex_lattice>
+    <hex_lattice id="5" n_rings="1">
+      <pitch>10.0</pitch>
+      <outer>2</outer>
+      <center>0.0 0.0 0.0</center>
+      <universes>
+2</universes>
+    </hex_lattice>
+    <lattice id="3">
+      <pitch>10.0 10.0</pitch>
+      <outer>2</outer>
+      <dimension>1 1</dimension>
+      <lower_left>-5.0 -5.0 0.0</lower_left>
+      <universes>
+2 </universes>
+    </lattice>
+    <surface coeffs="0.0 0.0 0.0 0.1" id="1" type="sphere" />
+    <surface coeffs="0.0 0.0 0.0 1.0" id="2" type="sphere" />
+    <surface boundary="periodic" coeffs="-1.5" id="3" periodic_surface_id="4" type="x-plane" />
+    <surface boundary="periodic" coeffs="1.5" id="4" periodic_surface_id="3" type="x-plane" />
+    <surface coeffs="0.0" id="5" type="z-plane" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+  </settings>
+  <tallies>
+    <tally id="1">
+      <scores>flux</scores>
+    </tally>
+  </tallies>
+  <plots>
+    <plot basis="xy" color_by="cell" id="1" type="slice">
+      <pixels>400 400</pixels>
+      <origin>0.0 0.0 0.0</origin>
+      <width>4.0 4.0</width>
+    </plot>
+  </plots>
+<parameters>
+    <parameter id="1" value="nan" shape="" />
+  </parameters>
+</model>

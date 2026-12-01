@@ -1,0 +1,452 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <material color="204 255 255" id="1" name="air" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="7.5811e-09" name="C0"/>
+    <nuclide ao="3.9484e-05" name="N14"/>
+    <nuclide ao="1.0608e-05" name="O16"/>
+  </material>
+  <material color="204 255 255" id="2" name="air hmg" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="7.5811e-09" name="C0"/>
+    <nuclide ao="3.9484e-05" name="N14"/>
+    <nuclide ao="1.0608e-05" name="O16"/>
+  </material>
+  <material color="0 0 128" id="3" name="air out" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="7.5811e-09" name="C0"/>
+    <nuclide ao="3.9484e-05" name="N14"/>
+    <nuclide ao="1.0608e-05" name="O16"/>
+  </material>
+  <material color="165 162 165" id="4" name="air steel" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.0003249" name="C0"/>
+    <nuclide ao="3.032e-05" name="N14"/>
+    <nuclide ao="8.146e-06" name="O16"/>
+    <nuclide ao="0.001179" name="Fe54"/>
+    <nuclide ao="0.01783" name="Fe56"/>
+    <nuclide ao="0.0004048" name="Fe57"/>
+    <nuclide ao="5.255e-05" name="Fe58"/>
+    <nuclide ao="1.884e-05" name="Mo92"/>
+    <nuclide ao="1.174e-05" name="Mo94"/>
+    <nuclide ao="2.021e-05" name="Mo95"/>
+    <nuclide ao="2.117e-05" name="Mo96"/>
+    <nuclide ao="1.212e-05" name="Mo97"/>
+    <nuclide ao="3.063e-05" name="Mo98"/>
+    <nuclide ao="1.222e-05" name="Mo100"/>
+  </material>
+  <material color="245 96 197" id="5" name="air test" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="7.5811e-09" name="C0"/>
+    <nuclide ao="3.9484e-05" name="N14"/>
+    <nuclide ao="1.0608e-05" name="O16"/>
+  </material>
+  <material color="165 165 165" id="6" name="al air" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="4.082824e-09" name="C0"/>
+    <nuclide ao="0.02744548" name="Al27"/>
+    <nuclide ao="1.180889e-05" name="Fe54"/>
+    <nuclide ao="0.0001852064" name="Fe56"/>
+    <nuclide ao="4.279413e-06" name="Fe57"/>
+    <nuclide ao="5.652264e-07" name="Fe58"/>
+    <nuclide ao="2.126423e-05" name="N14"/>
+    <nuclide ao="5.71297e-06" name="O16"/>
+  </material>
+  <material color="165 165 165" id="7" name="al steel" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.0006956295" name="C0"/>
+    <nuclide ao="0.02209049" name="Al27"/>
+    <nuclide ao="0.002534587" name="Fe54"/>
+    <nuclide ao="0.03833907" name="Fe56"/>
+    <nuclide ao="0.0008703466" name="Fe57"/>
+    <nuclide ao="0.0001129828" name="Fe58"/>
+    <nuclide ao="4.033393e-05" name="Mo92"/>
+    <nuclide ao="2.514076e-05" name="Mo94"/>
+    <nuclide ao="4.326928e-05" name="Mo95"/>
+    <nuclide ao="4.53349e-05" name="Mo96"/>
+    <nuclide ao="2.595614e-05" name="Mo97"/>
+    <nuclide ao="6.558336e-05" name="Mo98"/>
+    <nuclide ao="2.617357e-05" name="Mo100"/>
+    <nuclide ao="5.200443e-06" name="N14"/>
+    <nuclide ao="1.397181e-06" name="O16"/>
+  </material>
+  <material color="204 0 204" id="8" name="aluminum" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.059477" name="Al27"/>
+    <nuclide ao="2.5591e-05" name="Fe54"/>
+    <nuclide ao="0.00040136" name="Fe56"/>
+    <nuclide ao="9.2739e-06" name="Fe57"/>
+    <nuclide ao="1.2249e-06" name="Fe58"/>
+  </material>
+  <material color="204 0 204" id="9" name="aluminum bf" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.059477" name="Al27"/>
+    <nuclide ao="2.5591e-05" name="Fe54"/>
+    <nuclide ao="0.00040136" name="Fe56"/>
+    <nuclide ao="9.2739e-06" name="Fe57"/>
+    <nuclide ao="1.2249e-06" name="Fe58"/>
+  </material>
+  <material color="204 0 204" id="10" name="aluminum tf" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.059477" name="Al27"/>
+    <nuclide ao="2.5591e-05" name="Fe54"/>
+    <nuclide ao="0.00040136" name="Fe56"/>
+    <nuclide ao="9.2739e-06" name="Fe57"/>
+    <nuclide ao="1.2249e-06" name="Fe58"/>
+  </material>
+  <material color="15 29 200" id="11" name="b10transa down" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="12" name="b10transa up" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="13" name="b10transarcs down" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="14" name="b10transarcs up" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="15" name="b10transb down" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="16" name="b10transb up" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="17" name="b10transc down" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="18" name="b10transc up" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="255 130 171" id="19" name="b4c" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.013881" name="B10"/>
+    <nuclide ao="0.055872" name="B11"/>
+    <nuclide ao="0.017438" name="C0"/>
+  </material>
+  <material color="255 130 171" id="20" name="b4c new" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.015616" name="B10"/>
+    <nuclide ao="0.062858" name="B11"/>
+    <nuclide ao="0.019617" name="C0"/>
+  </material>
+  <material color="215 229 200" id="21" name="b filter" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.015616" name="B10"/>
+  </material>
+  <material color="255 5 10" id="22" name="cd filter" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.00058259" name="Cd106"/>
+    <nuclide ao="0.0004148" name="Cd108"/>
+    <nuclide ao="0.0058305" name="Cd110"/>
+    <nuclide ao="0.0059704" name="Cd111"/>
+    <nuclide ao="0.011246" name="Cd112"/>
+    <nuclide ao="0.0056954" name="Cd113"/>
+    <nuclide ao="0.013386" name="Cd114"/>
+    <nuclide ao="0.0034815" name="Cd116"/>
+  </material>
+  <material color="0 102 0" id="23" name="concrete">
+    <density units="sum"/>
+    <nuclide ao="0.0025914" name="Ca40"/>
+    <nuclide ao="1.7296e-05" name="Ca42"/>
+    <nuclide ao="3.6088e-06" name="Ca43"/>
+    <nuclide ao="5.5763e-05" name="Ca44"/>
+    <nuclide ao="1.0693e-07" name="Ca46"/>
+    <nuclide ao="4.9989e-06" name="Ca48"/>
+    <nuclide ao="0.0015236" name="Si28"/>
+    <nuclide ao="7.7399e-05" name="Si29"/>
+    <nuclide ao="5.1082e-05" name="Si30"/>
+    <nuclide ao="0.0011921" name="Al27"/>
+    <nuclide ao="0.001036" name="Fe54"/>
+    <nuclide ao="0.016262" name="Fe56"/>
+    <nuclide ao="0.00037557" name="Fe57"/>
+    <nuclide ao="4.9981e-05" name="Fe58"/>
+    <nuclide ao="0.00095284" name="Mg24"/>
+    <nuclide ao="0.00012063" name="Mg25"/>
+    <nuclide ao="0.00013281" name="Mg26"/>
+    <nuclide ao="4.8069e-05" name="S32"/>
+    <nuclide ao="3.7953e-07" name="S33"/>
+    <nuclide ao="2.1507e-06" name="S34"/>
+    <nuclide ao="5.0604e-09" name="S36"/>
+    <nuclide ao="2.0056e-05" name="K39"/>
+    <nuclide ao="2.5162e-09" name="K40"/>
+    <nuclide ao="1.4474e-06" name="K41"/>
+    <nuclide ao="3.2685e-05" name="Na23"/>
+    <nuclide ao="2.8557e-05" name="Mn55"/>
+    <nuclide ao="4.0548e-08" name="V50"/>
+    <nuclide ao="1.6178e-05" name="V51"/>
+    <nuclide ao="1.1582e-07" name="Cr50"/>
+    <nuclide ao="2.2335e-06" name="Cr52"/>
+    <nuclide ao="2.5326e-07" name="Cr53"/>
+    <nuclide ao="6.3043e-08" name="Cr54"/>
+    <nuclide ao="5.9935e-05" name="Ti46"/>
+    <nuclide ao="5.405e-05" name="Ti47"/>
+    <nuclide ao="0.00053556" name="Ti48"/>
+    <nuclide ao="3.9303e-05" name="Ti49"/>
+    <nuclide ao="3.7632e-05" name="Ti50"/>
+    <nuclide ao="0.047228" name="O16"/>
+    <nuclide ao="1.7953e-05" name="O17"/>
+    <nuclide ao="0.023634" name="H1"/>
+    <nuclide ao="2.7182e-06" name="H2"/>
+    <sab name="c_H_in_H2O"/>
+    <sab name="c_D_in_D2O"/>
+  </material>
+  <material color="0 255 0" id="24" name="dy" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="2.137e-08" name="Er162"/>
+    <nuclide ao="2.4614e-07" name="Er164"/>
+    <nuclide ao="5.1507e-06" name="Er166"/>
+    <nuclide ao="3.5159e-06" name="Er167"/>
+    <nuclide ao="4.1476e-06" name="Er168"/>
+    <nuclide ao="2.2923e-06" name="Er170"/>
+    <nuclide ao="1.5591e-05" name="Ho165"/>
+    <nuclide ao="1.7705e-05" name="Dy156"/>
+    <nuclide ao="3.0036e-05" name="Dy158"/>
+    <nuclide ao="0.00073636" name="Dy160"/>
+    <nuclide ao="0.0059721" name="Dy161"/>
+    <nuclide ao="0.0080544" name="Dy162"/>
+    <nuclide ao="0.0078713" name="Dy163"/>
+    <nuclide ao="0.0089349" name="Dy164"/>
+  </material>
+  <material color="238 59 59" depletable="true" id="25" name="fuel" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.086227" name="C0"/>
+    <nuclide ao="1.4495e-07" name="B10"/>
+    <nuclide ao="5.8343e-07" name="B11"/>
+    <nuclide ao="8.6849e-06" name="U235"/>
+    <nuclide ao="6.2967e-07" name="U238"/>
+    <nuclide ao="6.5286e-07" name="Fe54"/>
+    <nuclide ao="1.0239e-05" name="Fe56"/>
+    <nuclide ao="2.3659e-07" name="Fe57"/>
+    <nuclide ao="3.1248e-08" name="Fe58"/>
+    <nuclide ao="1.8623e-05" name="O16"/>
+    <sab fraction="0.59" name="c_Graphite"/>
+  </material>
+  <material color="203 203 203" id="26" name="graphite" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="3.517e-08" name="B10"/>
+    <nuclide ao="1.509e-07" name="B11"/>
+    <nuclide ao="0.08366" name="C0"/>
+    <nuclide ao="1.054e-06" name="Fe54"/>
+    <nuclide ao="1.652e-05" name="Fe56"/>
+    <nuclide ao="3.818e-07" name="Fe57"/>
+    <nuclide ao="5.043e-08" name="Fe58"/>
+    <sab fraction="0.59" name="c_Graphite"/>
+  </material>
+  <material color="100 229 50" id="27" name="hafnium filter" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="7.05541e-05" name="Hf174"/>
+    <nuclide ao="0.002319467" name="Hf176"/>
+    <nuclide ao="0.008201917" name="Hf177"/>
+    <nuclide ao="0.01202948" name="Hf178"/>
+    <nuclide ao="0.00600592" name="Hf179"/>
+    <nuclide ao="0.01546899" name="Hf180"/>
+  </material>
+  <material color="200 129 100" id="28" name="in filter" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.0016448" name="In113"/>
+    <nuclide ao="0.036695" name="In115"/>
+  </material>
+  <material color="100 100 100" id="29" name="lead" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.032964" name="Bi209"/>
+  </material>
+  <material color="199 199 199" id="30" name="reflector" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="3.517e-08" name="B10"/>
+    <nuclide ao="1.509e-07" name="B11"/>
+    <nuclide ao="0.08366" name="C0"/>
+    <nuclide ao="1.054e-06" name="Fe54"/>
+    <nuclide ao="1.652e-05" name="Fe56"/>
+    <nuclide ao="3.818e-07" name="Fe57"/>
+    <nuclide ao="5.043e-08" name="Fe58"/>
+    <sab fraction="0.59" name="c_Graphite"/>
+  </material>
+  <material color="50 220 150" id="31" name="silver filter" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.030387" name="Ag107"/>
+    <nuclide ao="0.028231" name="Ag109"/>
+  </material>
+  <material color="15 29 200" id="32" name="ss dis" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="33" name="ss rts a" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="34" name="ss rts b" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="15 29 200" id="35" name="startup dis a" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.5616e-08" name="B10"/>
+  </material>
+  <material color="133 99 99" id="36" name="steel" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="0.0050819" name="Fe54"/>
+    <nuclide ao="0.07686" name="Fe56"/>
+    <nuclide ao="0.0017447" name="Fe57"/>
+    <nuclide ao="0.00022647" name="Fe58"/>
+    <nuclide ao="8.11748e-05" name="Mo92"/>
+    <nuclide ao="5.05975e-05" name="Mo94"/>
+    <nuclide ao="8.70824e-05" name="Mo95"/>
+    <nuclide ao="9.12396e-05" name="Mo96"/>
+    <nuclide ao="5.22385e-05" name="Mo97"/>
+    <nuclide ao="0.000131991" name="Mo98"/>
+    <nuclide ao="5.26761e-05" name="Mo100"/>
+    <nuclide ao="0.0014" name="C0"/>
+  </material>
+  <material color="212 255 255" id="37" name="void" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1e-21" name="O16"/>
+  </material>
+  <material color="160 160 160" id="38" name="zirc2" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="5.5868e-06" name="Fe54"/>
+    <nuclide ao="8.7621e-05" name="Fe56"/>
+    <nuclide ao="2.0246e-06" name="Fe57"/>
+    <nuclide ao="2.674e-07" name="Fe58"/>
+    <nuclide ao="3.305e-06" name="Cr50"/>
+    <nuclide ao="6.3661e-05" name="Cr52"/>
+    <nuclide ao="7.2178e-06" name="Cr53"/>
+    <nuclide ao="1.7931e-06" name="Cr54"/>
+    <nuclide ao="2.5203e-05" name="Ni58"/>
+    <nuclide ao="9.7065e-06" name="Ni60"/>
+    <nuclide ao="4.2202e-07" name="Ni61"/>
+    <nuclide ao="1.3438e-06" name="Ni62"/>
+    <nuclide ao="3.4428e-07" name="Ni64"/>
+    <nuclide ao="0.0218909" name="Zr90"/>
+    <nuclide ao="0.00477387" name="Zr91"/>
+    <nuclide ao="0.00729696" name="Zr92"/>
+    <nuclide ao="0.00739483" name="Zr94"/>
+    <nuclide ao="0.00119134" name="Zr96"/>
+    <nuclide ao="4.68066e-06" name="Sn112"/>
+    <nuclide ao="3.18478e-06" name="Sn114"/>
+    <nuclide ao="1.64064e-06" name="Sn115"/>
+    <nuclide ao="7.01616e-05" name="Sn116"/>
+    <nuclide ao="3.70592e-05" name="Sn117"/>
+    <nuclide ao="0.000116872" name="Sn118"/>
+    <nuclide ao="4.14504e-05" name="Sn119"/>
+    <nuclide ao="0.000157212" name="Sn120"/>
+    <nuclide ao="2.23417e-05" name="Sn122"/>
+    <nuclide ao="2.79392e-05" name="Sn124"/>
+    <nuclide ao="3.58555e-09" name="Hf174"/>
+    <nuclide ao="1.15224e-07" name="Hf176"/>
+    <nuclide ao="4.11807e-07" name="Hf177"/>
+    <nuclide ao="6.04165e-07" name="Hf178"/>
+    <nuclide ao="3.01651e-07" name="Hf179"/>
+    <nuclide ao="7.76868e-07" name="Hf180"/>
+  </material>
+  <material color="160 160 160" id="39" name="zr" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="1.3751e-07" name="B10"/>
+    <nuclide ao="5.9006e-07" name="B11"/>
+    <nuclide ao="9.8706e-08" name="Cr50"/>
+    <nuclide ao="1.9013e-06" name="Cr52"/>
+    <nuclide ao="2.1556e-07" name="Cr53"/>
+    <nuclide ao="5.3551e-08" name="Cr54"/>
+    <nuclide ao="1.1659e-05" name="Fe54"/>
+    <nuclide ao="0.00018285" name="Fe56"/>
+    <nuclide ao="4.2252e-06" name="Fe57"/>
+    <nuclide ao="5.5804e-07" name="Fe58"/>
+    <nuclide ao="2.2803e-07" name="Ni58"/>
+    <nuclide ao="8.7821e-08" name="Ni60"/>
+    <nuclide ao="3.8183e-09" name="Ni61"/>
+    <nuclide ao="2.2207e-08" name="Ni62"/>
+    <nuclide ao="3.1149e-09" name="Ni64"/>
+    <nuclide ao="0.022054" name="Zr90"/>
+    <nuclide ao="0.0048095" name="Zr91"/>
+    <nuclide ao="0.0073513" name="Zr92"/>
+    <nuclide ao="0.0074499" name="Zr94"/>
+    <nuclide ao="0.0012002" name="Zr96"/>
+    <nuclide ao="8.7468e-11" name="Cd106"/>
+    <nuclide ao="6.2277e-11" name="Cd108"/>
+    <nuclide ao="8.7398e-10" name="Cd110"/>
+    <nuclide ao="8.9567e-10" name="Cd111"/>
+    <nuclide ao="1.6885e-09" name="Cd112"/>
+    <nuclide ao="8.5508e-10" name="Cd113"/>
+    <nuclide ao="2.0104e-09" name="Cd114"/>
+    <nuclide ao="5.2411e-10" name="Cd116"/>
+    <nuclide ao="8.9997e-07" name="Sn112"/>
+    <nuclide ao="6.1235e-07" name="Sn114"/>
+    <nuclide ao="3.1545e-07" name="Sn115"/>
+    <nuclide ao="1.349e-05" name="Sn116"/>
+    <nuclide ao="7.1255e-06" name="Sn117"/>
+    <nuclide ao="2.2471e-05" name="Sn118"/>
+    <nuclide ao="7.9698e-06" name="Sn119"/>
+    <nuclide ao="3.0228e-05" name="Sn120"/>
+    <nuclide ao="4.2957e-06" name="Sn122"/>
+    <nuclide ao="5.372e-06" name="Sn124"/>
+    <nuclide ao="3.5695e-09" name="Hf174"/>
+    <nuclide ao="1.1471e-07" name="Hf176"/>
+    <nuclide ao="4.0996e-07" name="Hf177"/>
+    <nuclide ao="6.0146e-07" name="Hf178"/>
+    <nuclide ao="3.003e-07" name="Hf179"/>
+    <nuclide ao="7.7339e-07" name="Hf180"/>
+  </material>
+  <material color="140 140 140" id="40" name="zr steel" temperature="294.0">
+    <density units="sum"/>
+    <nuclide ao="9.4717e-08" name="B10"/>
+    <nuclide ao="4.0643e-07" name="B11"/>
+    <nuclide ao="0.00043568" name="C0"/>
+    <nuclide ao="6.7988e-08" name="Cr50"/>
+    <nuclide ao="1.3096e-06" name="Cr52"/>
+    <nuclide ao="1.4848e-07" name="Cr53"/>
+    <nuclide ao="3.6886e-08" name="Cr54"/>
+    <nuclide ao="0.0015895" name="Fe54"/>
+    <nuclide ao="0.024045" name="Fe56"/>
+    <nuclide ao="0.00054587" name="Fe57"/>
+    <nuclide ao="7.0862e-05" name="Fe58"/>
+    <nuclide ao="1.5707e-07" name="Ni58"/>
+    <nuclide ao="6.0491e-08" name="Ni60"/>
+    <nuclide ao="2.63e-09" name="Ni61"/>
+    <nuclide ao="1.5296e-08" name="Ni62"/>
+    <nuclide ao="2.1455e-09" name="Ni64"/>
+    <nuclide ao="0.015191" name="Zr90"/>
+    <nuclide ao="0.0033128" name="Zr91"/>
+    <nuclide ao="0.0050636" name="Zr92"/>
+    <nuclide ao="0.0051315" name="Zr94"/>
+    <nuclide ao="0.00082669" name="Zr96"/>
+    <nuclide ao="2.5262e-05" name="Mo92"/>
+    <nuclide ao="1.5746e-05" name="Mo94"/>
+    <nuclide ao="2.71e-05" name="Mo95"/>
+    <nuclide ao="2.8394e-05" name="Mo96"/>
+    <nuclide ao="1.6257e-05" name="Mo97"/>
+    <nuclide ao="4.1076e-05" name="Mo98"/>
+    <nuclide ao="1.6393e-05" name="Mo100"/>
+    <nuclide ao="6.0248e-11" name="Cd106"/>
+    <nuclide ao="4.2896e-11" name="Cd108"/>
+    <nuclide ao="6.02e-10" name="Cd110"/>
+    <nuclide ao="6.1694e-10" name="Cd111"/>
+    <nuclide ao="1.163e-09" name="Cd112"/>
+    <nuclide ao="5.8898e-10" name="Cd113"/>
+    <nuclide ao="1.3848e-09" name="Cd114"/>
+    <nuclide ao="3.6101e-10" name="Cd116"/>
+    <nuclide ao="6.199e-07" name="Sn112"/>
+    <nuclide ao="4.2179e-07" name="Sn114"/>
+    <nuclide ao="2.1728e-07" name="Sn115"/>
+    <nuclide ao="9.2919e-06" name="Sn116"/>
+    <nuclide ao="4.908e-06" name="Sn117"/>
+    <nuclide ao="1.5478e-05" name="Sn118"/>
+    <nuclide ao="5.4896e-06" name="Sn119"/>
+    <nuclide ao="2.0821e-05" name="Sn120"/>
+    <nuclide ao="2.9589e-06" name="Sn122"/>
+    <nuclide ao="3.7002e-06" name="Sn124"/>
+    <nuclide ao="2.4587e-09" name="Hf174"/>
+    <nuclide ao="7.9012e-08" name="Hf176"/>
+    <nuclide ao="2.8238e-07" name="Hf177"/>
+    <nuclide ao="4.1428e-07" name="Hf178"/>
+    <nuclide ao="2.0685e-07" name="Hf179"/>
+    <nuclide ao="5.3271e-07" name="Hf180"/>
+  </material>
+</materials>

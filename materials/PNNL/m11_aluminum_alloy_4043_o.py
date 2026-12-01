@@ -1,0 +1,32 @@
+# 11 - Aluminum, alloy 4043-O
+# Density = 2.69 g/cm3 and weight fractions from http://www.matweb.com/search/DataSheet.aspx?MatGUID=febb330c9c0548b39ed4105628912ffd.
+
+from elsa import EMaterial
+
+m11 = EMaterial(name="Aluminum, alloy 4043-O", color=(160, 160, 160))
+m11.set_density("g/cm3", 2.690000)
+m11.add_nuclide("Be9", 1.506456e-05)
+m11.add_nuclide("Mg24", 2.497299e-04)
+m11.add_nuclide("Mg25", 3.161538e-05)
+m11.add_nuclide("Mg26", 3.480854e-05)
+m11.add_nuclide("Al27", 9.449645e-01)
+m11.add_nuclide("Si28", 4.681022e-02)
+m11.add_nuclide("Si29", 2.377996e-03)
+m11.add_nuclide("Si30", 1.569426e-03)
+m11.add_nuclide("Ti46", 5.302299e-05)
+m11.add_nuclide("Ti47", 4.781710e-05)
+m11.add_nuclide("Ti48", 4.738006e-04)
+m11.add_nuclide("Ti49", 3.477023e-05)
+m11.add_nuclide("Ti50", 3.329201e-05)
+m11.add_nuclide("Mn55", 1.398717e-04)
+m11.add_nuclide("Fe54", 1.287689e-04)
+m11.add_nuclide("Fe56", 2.021396e-03)
+m11.add_nuclide("Fe57", 4.668285e-05)
+m11.add_nuclide("Fe58", 6.212630e-06)
+m11.add_nuclide("Cu63", 5.020118e-04)
+m11.add_nuclide("Cu65", 2.239633e-04)
+m11.add_nuclide("Zn64", 1.155815e-04)
+m11.add_nuclide("Zn66", 6.518355e-05)
+m11.add_nuclide("Zn67", 9.496629e-06)
+m11.add_nuclide("Zn68", 4.336951e-05)
+m11.add_nuclide("Zn70", 1.433897e-06)

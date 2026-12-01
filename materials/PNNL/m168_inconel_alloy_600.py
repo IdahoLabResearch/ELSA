@@ -1,0 +1,32 @@
+# 168 - Inconel Alloy 600
+# Density and weight fractions from MatWeb Material Property Data www.matweb.com.  Weight fractions for Cr and Fe set at the average of the allowed range. Weight fractions for C, Si, S, Mn and Cu assumed to be 65% of their upper limits.  Weight fraction of Ni was set above its lower limit value so that the total sums to unity.
+
+from elsa import EMaterial
+
+m168 = EMaterial(name="Inconel Alloy 600", color=(94, 94, 144))
+m168.set_density("g/cm3", 8.470000)
+m168.add_nuclide("C12", 4.569024e-03)
+m168.add_nuclide("C13", 4.941732e-05)
+m168.add_nuclide("Si28", 6.071607e-03)
+m168.add_nuclide("Si29", 3.084423e-04)
+m168.add_nuclide("Si30", 2.035654e-04)
+m168.add_nuclide("S32", 1.634707e-04)
+m168.add_nuclide("S33", 1.290694e-06)
+m168.add_nuclide("S34", 7.313934e-06)
+m168.add_nuclide("S36", 1.720926e-08)
+m168.add_nuclide("Cr50", 7.368960e-03)
+m168.add_nuclide("Cr52", 1.421031e-01)
+m168.add_nuclide("Cr53", 1.611335e-02)
+m168.add_nuclide("Cr54", 4.010953e-03)
+m168.add_nuclide("Mn55", 6.731249e-03)
+m168.add_nuclide("Fe54", 4.763714e-03)
+m168.add_nuclide("Fe56", 7.478012e-02)
+m168.add_nuclide("Fe57", 1.726999e-03)
+m168.add_nuclide("Fe58", 2.298319e-04)
+m168.add_nuclide("Ni58", 4.955243e-01)
+m168.add_nuclide("Ni60", 1.908740e-01)
+m168.add_nuclide("Ni61", 8.297194e-03)
+m168.add_nuclide("Ni62", 2.645581e-02)
+m168.add_nuclide("Ni64", 6.736603e-03)
+m168.add_nuclide("Cu63", 2.012069e-03)
+m168.add_nuclide("Cu65", 8.976474e-04)

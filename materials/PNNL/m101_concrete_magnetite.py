@@ -1,0 +1,48 @@
+# 101 - Concrete, Magnetite
+# Density = 3.53 g/cm3, and weight fractions calculated from partial densities (g/cm3) for each element, from Table 8.8 of Radiation Shielding by J.K. Shultis and R.E. Faw, Prentise-Hall, 1996.
+# Data in this table is from ANSI/ANS-6.4-1985.
+# Density = 3.45 g/cm3 and a similar composition in Table 8.3 of Reactor Shielding for Nuclear Engineers by N.M. Schaeffer, TID-25951, U.S. Atomic Energy Commission Office of Information Services, 1973.
+# Density = 3.41 g/cm3 for wet concrete (Table 9.1.12-40 of Engineering Compendium on Radiation Shielding edited by R.G. Jaeger, et al, Vol.2, Shielding Materials, Springer-Verlag, 1975).
+
+from elsa import EMaterial
+
+m101 = EMaterial(name="Concrete, Magnetite", color=(12, 80, 12))
+m101.set_density("g/cm3", 3.530000)
+m101.add_nuclide("H1", 8.236795e-02)
+m101.add_nuclide("H2", 9.473404e-06)
+m101.add_nuclide("O16", 5.496614e-01)
+m101.add_nuclide("O17", 2.093801e-04)
+m101.add_nuclide("O18", 1.129551e-03)
+m101.add_nuclide("Mg24", 8.094691e-03)
+m101.add_nuclide("Mg25", 1.024774e-03)
+m101.add_nuclide("Mg26", 1.128276e-03)
+m101.add_nuclide("Al27", 2.321781e-02)
+m101.add_nuclide("Si28", 2.255386e-02)
+m101.add_nuclide("Si29", 1.145754e-03)
+m101.add_nuclide("Si30", 7.561729e-04)
+m101.add_nuclide("S32", 1.118016e-03)
+m101.add_nuclide("S33", 8.827372e-06)
+m101.add_nuclide("S34", 5.002178e-05)
+m101.add_nuclide("S36", 1.176983e-07)
+m101.add_nuclide("Ca40", 4.582320e-02)
+m101.add_nuclide("Ca42", 3.058315e-04)
+m101.add_nuclide("Ca43", 6.381337e-05)
+m101.add_nuclide("Ca44", 9.860348e-04)
+m101.add_nuclide("Ca46", 1.890767e-06)
+m101.add_nuclide("Ca48", 8.839334e-05)
+m101.add_nuclide("Ti46", 2.497631e-03)
+m101.add_nuclide("Ti47", 2.252409e-03)
+m101.add_nuclide("Ti48", 2.231823e-02)
+m101.add_nuclide("Ti49", 1.637841e-03)
+m101.add_nuclide("Ti50", 1.568210e-03)
+m101.add_nuclide("V50", 4.074987e-06)
+m101.add_nuclide("V51", 1.625920e-03)
+m101.add_nuclide("Cr50", 3.784736e-05)
+m101.add_nuclide("Cr52", 7.298486e-04)
+m101.add_nuclide("Cr53", 8.275897e-05)
+m101.add_nuclide("Cr54", 2.060046e-05)
+m101.add_nuclide("Mn55", 9.618119e-04)
+m101.add_nuclide("Fe54", 1.323995e-02)
+m101.add_nuclide("Fe56", 2.078389e-01)
+m101.add_nuclide("Fe57", 4.799907e-03)
+m101.add_nuclide("Fe58", 6.387795e-04)

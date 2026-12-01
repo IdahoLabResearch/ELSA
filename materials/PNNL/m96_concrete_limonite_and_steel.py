@@ -1,0 +1,35 @@
+# 96 - Concrete, Limonite and steel
+# Density = 4.54 g/cm3, and weight fractions calculated from partial densities (g/cm3) for each element, from Table 8.8 of Radiation Shielding by J.K. Shultis and R.E. Faw, Prentise-Hall, 1996.
+# Data in this table is from ANSI/ANS-6.4-1985.
+
+from elsa import EMaterial
+
+m96 = EMaterial(name="Concrete, Limonite and steel", color=(104, 172, 104))
+m96.set_density("g/cm3", 4.540000)
+m96.add_nuclide("H1", 2.096039e-01)
+m96.add_nuclide("H2", 2.410722e-05)
+m96.add_nuclide("O16", 3.009018e-01)
+m96.add_nuclide("O17", 1.146212e-04)
+m96.add_nuclide("O18", 6.183514e-04)
+m96.add_nuclide("Mg24", 1.551097e-03)
+m96.add_nuclide("Mg25", 1.963663e-04)
+m96.add_nuclide("Mg26", 2.161993e-04)
+m96.add_nuclide("Al27", 7.326362e-03)
+m96.add_nuclide("Si28", 1.499684e-02)
+m96.add_nuclide("Si29", 7.618511e-04)
+m96.add_nuclide("Si30", 5.028055e-04)
+m96.add_nuclide("K39", 6.506274e-04)
+m96.add_nuclide("K40", 8.162659e-08)
+m96.add_nuclide("K41", 4.695413e-05)
+m96.add_nuclide("Ca40", 4.303200e-02)
+m96.add_nuclide("Ca42", 2.872025e-04)
+m96.add_nuclide("Ca43", 5.992634e-05)
+m96.add_nuclide("Ca44", 9.259730e-04)
+m96.add_nuclide("Ca46", 1.775595e-06)
+m96.add_nuclide("Ca48", 8.300908e-05)
+m96.add_nuclide("V50", 1.338665e-06)
+m96.add_nuclide("V51", 5.341274e-04)
+m96.add_nuclide("Fe54", 2.440654e-02)
+m96.add_nuclide("Fe56", 3.831304e-01)
+m96.add_nuclide("Fe57", 8.848152e-03)
+m96.add_nuclide("Fe58", 1.177527e-03)

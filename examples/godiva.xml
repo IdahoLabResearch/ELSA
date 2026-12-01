@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material color="255 0 0" depletable="true" id="1" name="fuel">
+      <density units="sum"/>
+      <nuclide ao="0.0449942" name="U235"/>
+      <nuclide ao="0.0024984" name="U238"/>
+      <nuclide ao="0.0004918" name="U234"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" universe="1" />
+    <cell fill="1" id="2" region="-1" universe="2" />
+    <surface boundary="vacuum" coeffs="0.0 0.0 0.0 8.7407" id="1" type="sphere" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>1000</particles>
+    <batches>500</batches>
+    <inactive>10</inactive>
+    <source particle="neutron" strength="1.0" type="independent">
+      <space type="point">
+        <parameters>0.0 0.0 0.0</parameters>
+      </space>
+    </source>
+  </settings>
+  </model>

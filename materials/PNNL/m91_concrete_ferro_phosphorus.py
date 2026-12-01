@@ -1,0 +1,30 @@
+# 91 - Concrete, Ferro-phosphorus
+# Density and weight fractions from p.1081 and Tables 51.95 of Reactor Handbook, 2nd edition, Vol. 1, Materials, edited by C.R. Tipton, 1960.
+
+from elsa import EMaterial
+
+m91 = EMaterial(name="Concrete, Ferro-phosphorus", color=(32, 100, 32))
+m91.set_density("g/cm3", 4.800000)
+m91.add_nuclide("H1", 1.586198e-01)
+m91.add_nuclide("H2", 1.824338e-05)
+m91.add_nuclide("O16", 2.073768e-01)
+m91.add_nuclide("O17", 7.899516e-05)
+m91.add_nuclide("O18", 4.261581e-04)
+m91.add_nuclide("Mg24", 2.078666e-03)
+m91.add_nuclide("Mg25", 2.631556e-04)
+m91.add_nuclide("Mg26", 2.897343e-04)
+m91.add_nuclide("Al27", 4.741115e-03)
+m91.add_nuclide("Si28", 3.570516e-02)
+m91.add_nuclide("Si29", 1.813850e-03)
+m91.add_nuclide("Si30", 1.197102e-03)
+m91.add_nuclide("P31", 2.034040e-01)
+m91.add_nuclide("Ca40", 3.248912e-02)
+m91.add_nuclide("Ca42", 2.168377e-04)
+m91.add_nuclide("Ca43", 4.524434e-05)
+m91.add_nuclide("Ca44", 6.991088e-04)
+m91.add_nuclide("Ca46", 1.340573e-06)
+m91.add_nuclide("Ca48", 6.267179e-05)
+m91.add_nuclide("Fe54", 2.048514e-02)
+m91.add_nuclide("Fe56", 3.215728e-01)
+m91.add_nuclide("Fe57", 7.426519e-03)
+m91.add_nuclide("Fe58", 9.883334e-04)

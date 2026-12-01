@@ -1,0 +1,26 @@
+# 37 - Boral (Aluminum 10% boron alloy)
+# The composition is for 10.0 wt% boron in an aluminum-boron alloy from KB alloys listed at http://www.matweb.com/search/DataSheet.aspx?MatGUID=4e768e906fb74ce6a21fdebac258894d. Density is from American Elements at https://www.americanelements.com/boralcan-al-b4c-matrix-composite.
+
+from elsa import EMaterial
+
+m37 = EMaterial(name="Boral (Aluminum 10% boron alloy)", color=(235, 0, 235))
+m37.set_density("g/cm3", 2.600000)
+m37.add_nuclide("B10", 4.334999e-02)
+m37.add_nuclide("B11", 1.744892e-01)
+m37.add_nuclide("Na23", 5.123156e-03)
+m37.add_nuclide("Al27", 7.674045e-01)
+m37.add_nuclide("Si28", 1.933780e-03)
+m37.add_nuclide("Si29", 9.823752e-05)
+m37.add_nuclide("Si30", 6.483466e-05)
+m37.add_nuclide("K39", 5.618636e-03)
+m37.add_nuclide("K40", 7.049043e-07)
+m37.add_nuclide("K41", 4.054827e-04)
+m37.add_nuclide("Ti46", 2.029972e-05)
+m37.add_nuclide("Ti47", 1.830665e-05)
+m37.add_nuclide("Ti48", 1.813933e-04)
+m37.add_nuclide("Ti49", 1.331169e-05)
+m37.add_nuclide("Ti50", 1.274576e-05)
+m37.add_nuclide("Fe54", 7.396456e-05)
+m37.add_nuclide("Fe56", 1.161085e-03)
+m37.add_nuclide("Fe57", 2.681453e-05)
+m37.add_nuclide("Fe58", 3.568521e-06)

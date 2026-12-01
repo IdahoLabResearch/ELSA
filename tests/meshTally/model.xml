@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material color="246 61 61" depletable="true" id="1" name="Uranium, HEU, US Average">
+      <density units="g/cm3" value="18.72476"/>
+      <nuclide ao="0.009848508" name="U234"/>
+      <nuclide ao="0.9321662" name="U235"/>
+      <nuclide ao="0.004483869" name="U236"/>
+      <nuclide ao="0.05350139" name="U238"/>
+    </material>
+    <material color="40 40 255" id="2" name="Water, Liquid">
+      <density units="g/cm3" value="0.997"/>
+      <nuclide ao="0.66659" name="H1"/>
+      <nuclide ao="7.666667e-05" name="H2"/>
+      <nuclide ao="0.3325233" name="O16"/>
+      <nuclide ao="0.0001266667" name="O17"/>
+      <nuclide ao="0.0006833333" name="O18"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" region="-3 1 -2" universe="1" />
+    <cell id="2" material="2" region="~(-3 1 -2)" universe="1" />
+    <cell id="3" material="2" universe="2" />
+    <cell fill="3" id="4" region="4 -5 6 -7 8 -9" universe="4" />
+    <lattice id="3">
+      <pitch>1.27 1.27</pitch>
+      <outer>2</outer>
+      <dimension>30 30</dimension>
+      <lower_left>-19.05 -19.05</lower_left>
+      <universes>
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 
+1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 
+1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 
+1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 2 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 1 1 1 1 2 2 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 </universes>
+    </lattice>
+    <surface coeffs="-50.0" id="1" type="z-plane" />
+    <surface coeffs="50.0" id="2" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.5" id="3" type="z-cylinder" />
+    <surface boundary="vacuum" coeffs="-50.0" id="4" type="x-plane" />
+    <surface boundary="vacuum" coeffs="50.0" id="5" type="x-plane" />
+    <surface boundary="vacuum" coeffs="-50.0" id="6" type="y-plane" />
+    <surface boundary="vacuum" coeffs="50.0" id="7" type="y-plane" />
+    <surface boundary="vacuum" coeffs="-75.0" id="8" type="z-plane" />
+    <surface boundary="vacuum" coeffs="75.0" id="9" type="z-plane" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>50000</particles>
+    <batches>500</batches>
+    <inactive>10</inactive>
+    <source particle="neutron" strength="1.0" type="independent">
+      <space type="point">
+        <parameters>0.0 0.0 0.0</parameters>
+      </space>
+    </source>
+  </settings>
+  <tallies>
+    <mesh id="1" type="rectilinear">
+      <x_grid>-6.35 -5.926666666666667 -5.503333333333333 -5.08 -4.656666666666666 -4.233333333333333 -3.81 -3.3866666666666667 -2.9633333333333334 -2.54 -2.116666666666667 -1.6933333333333334 -1.2700000000000005 -0.8466666666666667 -0.4233333333333338 0.0 0.4233333333333329 0.8466666666666658 1.2699999999999996 1.6933333333333334 2.1166666666666654 2.539999999999999 2.963333333333333 3.3866666666666667 3.8099999999999987 4.2333333333333325 4.656666666666666 5.079999999999998 5.503333333333332 5.926666666666666 6.35</x_grid>
+      <y_grid>-6.35 -5.926666666666667 -5.503333333333333 -5.08 -4.656666666666666 -4.233333333333333 -3.81 -3.3866666666666667 -2.9633333333333334 -2.54 -2.116666666666667 -1.6933333333333334 -1.2700000000000005 -0.8466666666666667 -0.4233333333333338 0.0 0.4233333333333329 0.8466666666666658 1.2699999999999996 1.6933333333333334 2.1166666666666654 2.539999999999999 2.963333333333333 3.3866666666666667 3.8099999999999987 4.2333333333333325 4.656666666666666 5.079999999999998 5.503333333333332 5.926666666666666 6.35</y_grid>
+      <z_grid>-6.35 6.35</z_grid>
+    </mesh>
+    <filter id="1" type="mesh">
+      <bins>1</bins>
+    </filter>
+    <tally id="1">
+      <filters>1</filters>
+      <scores>flux</scores>
+    </tally>
+  </tallies>
+  <plots>
+    <plot basis="xy" color_by="material" id="1" type="slice">
+      <pixels>2835 2835</pixels>
+      <origin>0.0 0.0 0.0</origin>
+      <width>100.0 100.0</width>
+      <color id="1" rgb="246 61 61" />
+      <color id="2" rgb="40 40 255" />
+    </plot>
+  </plots>
+</model>

@@ -1,0 +1,37 @@
+# 102 - Concrete, Magnetite and steel
+# Density = 4.63 g/cm3, and weight fractions calculated from partial densities (g/cm3) for each element, from Table 8.8 of Radiation Shielding by J.K. Shultis and R.E. Faw, Prentise-Hall, 1996.
+# Data in this table is from ANSI/ANS-6.4-1985.
+
+from elsa import EMaterial
+
+m102 = EMaterial(name="Concrete, Magnetite and steel", color=(76, 144, 76))
+m102.set_density("g/cm3", 4.640000)
+m102.add_nuclide("H1", 8.606403e-02)
+m102.add_nuclide("H2", 9.898502e-06)
+m102.add_nuclide("O16", 3.137219e-01)
+m102.add_nuclide("O17", 1.195047e-04)
+m102.add_nuclide("O18", 6.446966e-04)
+m102.add_nuclide("Mg24", 4.357686e-03)
+m102.add_nuclide("Mg25", 5.516757e-04)
+m102.add_nuclide("Mg26", 6.073949e-04)
+m102.add_nuclide("Al27", 1.402975e-02)
+m102.add_nuclide("Si28", 1.890465e-02)
+m102.add_nuclide("Si29", 9.603711e-04)
+m102.add_nuclide("Si30", 6.338245e-04)
+m102.add_nuclide("Ca40", 4.921555e-02)
+m102.add_nuclide("Ca42", 3.284726e-04)
+m102.add_nuclide("Ca43", 6.853756e-05)
+m102.add_nuclide("Ca44", 1.059032e-03)
+m102.add_nuclide("Ca46", 2.030742e-06)
+m102.add_nuclide("Ca48", 9.493721e-05)
+m102.add_nuclide("Ti46", 1.005857e-03)
+m102.add_nuclide("Ti47", 9.070999e-04)
+m102.add_nuclide("Ti48", 8.988092e-03)
+m102.add_nuclide("Ti49", 6.595982e-04)
+m102.add_nuclide("Ti50", 6.315561e-04)
+m102.add_nuclide("V50", 1.160415e-06)
+m102.add_nuclide("V51", 4.630055e-04)
+m102.add_nuclide("Fe54", 2.898943e-02)
+m102.add_nuclide("Fe56", 4.550720e-01)
+m102.add_nuclide("Fe57", 1.050960e-02)
+m102.add_nuclide("Fe58", 1.398634e-03)

@@ -1,0 +1,36 @@
+# 108 - Concrete, Portland
+# Density and weight fractions from http://physics.nist.gov/cgi-bin/Star/compos.pl?matno=144.
+# Confirmed with weight fractions from Tables 51.95 and density from p.1081 of Reactor Handbook, 2nd edition, Vol. 1, Materials, edited by C.R. Tipton, 1960.
+
+from elsa import EMaterial
+
+m108 = EMaterial(name="Concrete, Portland", color=(44, 112, 44))
+m108.set_density("g/cm3", 2.300000)
+m108.add_nuclide("H1", 1.687338e-01)
+m108.add_nuclide("H2", 1.940662e-05)
+m108.add_nuclide("C12", 1.401087e-03)
+m108.add_nuclide("C13", 1.515378e-05)
+m108.add_nuclide("O16", 5.611579e-01)
+m108.add_nuclide("O17", 2.137594e-04)
+m108.add_nuclide("O18", 1.153176e-03)
+m108.add_nuclide("Na23", 1.183824e-02)
+m108.add_nuclide("Mg24", 1.105604e-03)
+m108.add_nuclide("Mg25", 1.399675e-04)
+m108.add_nuclide("Mg26", 1.541043e-04)
+m108.add_nuclide("Al27", 2.135384e-02)
+m108.add_nuclide("Si28", 1.882451e-01)
+m108.add_nuclide("Si29", 9.562997e-03)
+m108.add_nuclide("Si30", 6.311374e-03)
+m108.add_nuclide("K39", 5.274410e-03)
+m108.add_nuclide("K40", 6.617184e-07)
+m108.add_nuclide("K41", 3.806408e-04)
+m108.add_nuclide("Ca40", 1.810323e-02)
+m108.add_nuclide("Ca42", 1.208239e-04)
+m108.add_nuclide("Ca43", 2.521055e-05)
+m108.add_nuclide("Ca44", 3.895497e-04)
+m108.add_nuclide("Ca46", 7.469792e-07)
+m108.add_nuclide("Ca48", 3.492128e-05)
+m108.add_nuclide("Fe54", 2.492471e-04)
+m108.add_nuclide("Fe56", 3.912647e-03)
+m108.add_nuclide("Fe57", 9.036007e-05)
+m108.add_nuclide("Fe58", 1.202527e-05)

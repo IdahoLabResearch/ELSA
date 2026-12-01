@@ -1,0 +1,31 @@
+# 307 - Sea Water, Simple Artificial
+# Element weight fractions calculated based on 78.1 wt.% SiO2, 6.5% Al2O3, 1.9% Fe2O3, 2.8% CaCO3, 2.3% Na2O, 1.4% K2O, and 7.0% H2O from Table 51.62 of Reactor Handbook, 2nd edition, Vol. 1, Materials, edited by C. R. Tipton, 1960.Density = 1.7 g/cm3 for normal sand (4 to 23 wt.% water) from www.matweb.com/search/DataSheet.aspx?MatGUID=ce6e6b2274534e35b6a14945e778e391.Use 1.65 g/cm3 for totally dry sand (www.matweb.com/search/DataSheet.aspx?MatGUID=18a1e365613b478f880e5506d6fb2ec1).Data for sand density is at www.simetric.co.uk/si_materials.htm, Table 51.61 of Reactor Handbook, 2nd edition, Vol. 1, Materials, edited by C. R. Tipton, 1960, and at www.powderhandling.com.au/bulk-density-chart/.
+
+from elsa import EMaterial
+
+m307 = EMaterial(name="Sea Water, Simple Artificial", color=(213, 55, 14))
+m307.set_density("g/cm3", 1.023343)
+m307.add_nuclide("H1", 6.615058e-01)
+m307.add_nuclide("H2", 7.608191e-05)
+m307.add_nuclide("O16", 3.306954e-01)
+m307.add_nuclide("O17", 1.259704e-04)
+m307.add_nuclide("O18", 6.795770e-04)
+m307.add_nuclide("Na23", 2.897342e-03)
+m307.add_nuclide("Mg24", 2.577192e-04)
+m307.add_nuclide("Mg25", 3.262681e-05)
+m307.add_nuclide("Mg26", 3.592212e-05)
+m307.add_nuclide("S32", 1.657506e-04)
+m307.add_nuclide("S33", 1.308695e-06)
+m307.add_nuclide("S34", 7.415940e-06)
+m307.add_nuclide("S36", 1.744927e-08)
+m307.add_nuclide("Cl35", 2.569850e-03)
+m307.add_nuclide("Cl37", 8.222434e-04)
+m307.add_nuclide("K39", 5.877813e-05)
+m307.add_nuclide("K40", 7.374202e-09)
+m307.add_nuclide("K41", 4.241868e-06)
+m307.add_nuclide("Ca40", 6.199601e-05)
+m307.add_nuclide("Ca42", 4.137714e-07)
+m307.add_nuclide("Ca43", 8.633561e-08)
+m307.add_nuclide("Ca44", 1.334045e-06)
+m307.add_nuclide("Ca46", 2.558092e-09)
+m307.add_nuclide("Ca48", 1.195908e-07)

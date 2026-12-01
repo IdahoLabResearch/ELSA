@@ -1,0 +1,33 @@
+# 93 - Concrete, Hanford Wet
+# Table 1 of Concrete and Criticality by R. D. Carter, RHO-SA-30, June, 1978, Rockwell Hanford Operations.
+
+from elsa import EMaterial
+
+m93 = EMaterial(name="Concrete, Hanford Wet", color=(72, 140, 72))
+m93.set_density("g/cm3", 2.350000)
+m93.add_nuclide("H1", 2.051454e-01)
+m93.add_nuclide("H2", 2.359443e-05)
+m93.add_nuclide("O16", 5.377737e-01)
+m93.add_nuclide("O17", 2.048518e-04)
+m93.add_nuclide("O18", 1.105122e-03)
+m93.add_nuclide("Na23", 1.462349e-03)
+m93.add_nuclide("Mg24", 7.103137e-03)
+m93.add_nuclide("Mg25", 8.992450e-04)
+m93.add_nuclide("Mg26", 9.900688e-04)
+m93.add_nuclide("Al27", 3.988019e-02)
+m93.add_nuclide("Si28", 1.413341e-01)
+m93.add_nuclide("Si29", 7.179883e-03)
+m93.add_nuclide("Si30", 4.738570e-03)
+m93.add_nuclide("K39", 4.812138e-03)
+m93.add_nuclide("K40", 6.037225e-07)
+m93.add_nuclide("K41", 3.472798e-04)
+m93.add_nuclide("Ca40", 3.009379e-02)
+m93.add_nuclide("Ca42", 2.008509e-04)
+m93.add_nuclide("Ca43", 4.190861e-05)
+m93.add_nuclide("Ca44", 6.475656e-04)
+m93.add_nuclide("Ca46", 1.241736e-06)
+m93.add_nuclide("Ca48", 5.805118e-05)
+m93.add_nuclide("Fe54", 9.326482e-04)
+m93.add_nuclide("Fe56", 1.464058e-02)
+m93.add_nuclide("Fe57", 3.381149e-04)
+m93.add_nuclide("Fe58", 4.499689e-05)

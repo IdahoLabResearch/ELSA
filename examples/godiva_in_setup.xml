@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material color="129 129 129" id="1" name="Steel, Stainless 304L">
+      <density units="g/cm3" value="8.0"/>
+      <nuclide ao="0.001351446" name="C12"/>
+      <nuclide ao="1.461687e-05" name="C13"/>
+      <nuclide ao="0.01990998" name="Mn55"/>
+      <nuclide ao="0.0007945709" name="P31"/>
+      <nuclide ao="0.0004860133" name="S32"/>
+      <nuclide ao="3.837351e-06" name="S33"/>
+      <nuclide ao="2.174499e-05" name="S34"/>
+      <nuclide ao="5.116468e-08" name="S36"/>
+      <nuclide ao="0.01795887" name="Si28"/>
+      <nuclide ao="0.0009123244" name="Si29"/>
+      <nuclide ao="0.0006021146" name="Si30"/>
+      <nuclide ao="0.008683339" name="Cr50"/>
+      <nuclide ao="0.1674495" name="Cr52"/>
+      <nuclide ao="0.01898743" name="Cr53"/>
+      <nuclide ao="0.004726374" name="Cr54"/>
+      <nuclide ao="0.06343446" name="Ni58"/>
+      <nuclide ao="0.02443471" name="Ni60"/>
+      <nuclide ao="0.001062164" name="Ni61"/>
+      <nuclide ao="0.003386737" name="Ni62"/>
+      <nuclide ao="0.0008623852" name="Ni64"/>
+      <nuclide ao="0.03886442" name="Fe54"/>
+      <nuclide ao="0.6100882" name="Fe56"/>
+      <nuclide ao="0.0140896" name="Fe57"/>
+      <nuclide ao="0.001875067" name="Fe58"/>
+    </material>
+    <material color="40 255 255" id="2" name="Air (dry, near sea level)">
+      <density units="g/cm3" value="0.001205"/>
+      <nuclide ao="0.0001485861" name="C12"/>
+      <nuclide ao="1.607067e-06" name="C13"/>
+      <nuclide ao="0.7815735" name="N14"/>
+      <nuclide ao="0.002855321" name="N15"/>
+      <nuclide ao="0.2102377" name="O16"/>
+      <nuclide ao="8.008494e-05" name="O17"/>
+      <nuclide ao="0.0004320372" name="O18"/>
+      <nuclide ao="1.558293e-05" name="Ar36"/>
+      <nuclide ao="2.938149e-06" name="Ar38"/>
+      <nuclide ao="0.004652622" name="Ar40"/>
+    </material>
+    <material color="255 0 0" depletable="true" id="3" name="fuel">
+      <density units="sum"/>
+      <nuclide ao="0.0449942" name="U235"/>
+      <nuclide ao="0.0024984" name="U238"/>
+      <nuclide ao="0.0004918" name="U234"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="3" universe="1" />
+    <cell fill="1" id="2" region="-2" universe="2" />
+    <cell fill="2" id="3" region="-2" universe="3" />
+    <cell id="4" material="1" region="(15 -7 -9) | (7 -8 -10)" universe="3" />
+    <cell id="5" material="1" region="-9 3 -16" universe="3" />
+    <cell id="6" material="2" region="2 ~((15 -7 -9) | (7 -8 -10)) ~(-9 3 -16)" universe="3" />
+    <cell fill="3" id="7" region="11 -12 13 -14 15 -16" universe="4" />
+    <surface coeffs="0.0 0.0 0.0 8.7407" id="2" type="sphere" />
+    <surface coeffs="9.0" id="3" type="z-plane" />
+    <surface coeffs="-10.07" id="7" type="z-plane" />
+    <surface coeffs="-8.8" id="8" type="z-plane" />
+    <surface coeffs="0.0 0.0 1.27" id="9" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 5.08" id="10" type="z-cylinder" />
+    <surface boundary="vacuum" coeffs="-10.0" id="11" type="x-plane" />
+    <surface boundary="vacuum" coeffs="10.0" id="12" type="x-plane" />
+    <surface boundary="vacuum" coeffs="-10.0" id="13" type="y-plane" />
+    <surface boundary="vacuum" coeffs="10.0" id="14" type="y-plane" />
+    <surface boundary="vacuum" coeffs="-25.0" id="15" type="z-plane" />
+    <surface boundary="vacuum" coeffs="25.0" id="16" type="z-plane" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>1000</particles>
+    <batches>500</batches>
+    <inactive>10</inactive>
+    <source particle="neutron" strength="1.0" type="independent">
+      <space type="point">
+        <parameters>0.0 0.0 0.0</parameters>
+      </space>
+    </source>
+  </settings>
+  <plots>
+    <plot basis="yz" color_by="material" id="1" type="slice">
+      <pixels>567 1417</pixels>
+      <origin>0.0 0.0 0.0</origin>
+      <width>20.0 50.0</width>
+      <color id="1" rgb="129 129 129" />
+      <color id="2" rgb="40 255 255" />
+      <color id="3" rgb="255 0 0" />
+    </plot>
+  </plots>
+</model>

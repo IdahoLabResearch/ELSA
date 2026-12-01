@@ -1,0 +1,9 @@
+<parameters>
+    <parameter id="1" name="param1" value="1" shape="1" />
+    <parameter id="2" name="param2" value="2.0" shape="1" />
+    <parameter id="3" name="param3" value="4.0 5.0 6.0" shape="3" />
+    <parameter id="4" name="param4" value="True" shape="1" />
+    <parameter id="5" value="False" shape="1" />
+    <parameter id="6" value="A String" shape="1" />
+    <parameter id="7" value="1.0 2.0 3.0 4.0 5.0 6.0" shape="2 3" />
+  </parameters>

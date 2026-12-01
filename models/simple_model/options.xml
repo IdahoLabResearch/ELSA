@@ -1,0 +1,5 @@
+<parameters>
+    <parameter id="1" name="name" value="" shape="1" />
+    <parameter id="2" name="fuel_temperature" value="300.0" shape="1" />
+    <parameter id="3" name="pitch" value="1.26" shape="1" />
+  </parameters>

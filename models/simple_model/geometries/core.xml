@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material color="255 40 40" depletable="true" id="1" name="uo2" temperature="300.0">
+      <density units="g/cm3" value="10.307"/>
+      <nuclide ao="0.045" name="U235"/>
+      <nuclide ao="0.955" name="U238"/>
+      <nuclide ao="2.0" name="O16"/>
+    </material>
+    <material color="204 204 204" id="2" name="zircaloy4">
+      <density units="g/cm3" value="6.55"/>
+      <nuclide ao="0.5038498499999999" name="Zr90"/>
+      <nuclide ao="0.10987745999999998" name="Zr91"/>
+      <nuclide ao="0.16794995000000001" name="Zr92"/>
+      <nuclide ao="0.17020234" name="Zr94"/>
+      <nuclide ao="0.027420399999999998" name="Zr96"/>
+      <nuclide ao="0.00016490000000000002" name="Sn112"/>
+      <nuclide ao="0.0001122" name="Sn114"/>
+      <nuclide ao="5.78e-05" name="Sn115"/>
+      <nuclide ao="0.0024718" name="Sn116"/>
+      <nuclide ao="0.0013056" name="Sn117"/>
+      <nuclide ao="0.0041174" name="Sn118"/>
+      <nuclide ao="0.0014603" name="Sn119"/>
+      <nuclide ao="0.0055386" name="Sn120"/>
+      <nuclide ao="0.0007871000000000001" name="Sn122"/>
+      <nuclide ao="0.0009843" name="Sn124"/>
+      <nuclide ao="0.00014028" name="Fe54"/>
+      <nuclide ao="0.0022020959999999997" name="Fe56"/>
+      <nuclide ao="5.0855999999999996e-05" name="Fe57"/>
+      <nuclide ao="6.767999999999999e-06" name="Fe58"/>
+      <nuclide ao="5.6485e-05" name="Cr50"/>
+      <nuclide ao="0.001089257" name="Cr52"/>
+      <nuclide ao="0.00012351299999999998" name="Cr53"/>
+      <nuclide ao="3.0745e-05" name="Cr54"/>
+    </material>
+    <material color="40 40 255" id="3" name="water">
+      <density units="g/cm3" value="0.76"/>
+      <nuclide ao="2.0" name="H1"/>
+      <nuclide ao="1.0" name="O16"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+    <material color="226 255 255" id="4" name="void">
+      <density units="sum"/>
+      <nuclide ao="1e-15" name="O16"/>
+    </material>
+    <material color="100 100 100" id="5" name="steel">
+      <density units="g/cm3" value="7.9"/>
+      <nuclide name="Fe54" wo="0.037455456028548634"/>
+      <nuclide name="Fe56" wo="0.6097206926880071"/>
+      <nuclide name="Fe57" wo="0.014332965567424374"/>
+      <nuclide name="Fe58" wo="0.0019408857160199222"/>
+      <nuclide name="Cr50" wo="0.008347373245436626"/>
+      <nuclide name="Cr52" wo="0.1673987247026918"/>
+      <nuclide name="Cr53" wo="0.01934717363735037"/>
+      <nuclide name="Cr54" wo="0.004906728414521229"/>
+      <nuclide name="Ni58" wo="0.07055759056141939"/>
+      <nuclide name="Ni60" wo="0.028114761044191038"/>
+      <nuclide name="Ni61" wo="0.0012425270395615457"/>
+      <nuclide name="Ni62" wo="0.004026563418661528"/>
+      <nuclide name="Ni64" wo="0.0010585579361665034"/>
+      <nuclide name="Mn55" wo="0.02"/>
+      <nuclide name="Si28" wo="0.009187351728283676"/>
+      <nuclide name="Si29" wo="0.0004831750292786396"/>
+      <nuclide name="Si30" wo="0.00032947324243768423"/>
+      <nuclide name="C0" wo="0.0008"/>
+      <nuclide name="P31" wo="0.00045"/>
+      <nuclide name="S32" wo="0.0002843058324248275"/>
+      <nuclide name="S33" wo="2.309645813262106e-06"/>
+      <nuclide name="S34" wo="1.3335457202628067e-05"/>
+      <nuclide name="S36" wo="4.9064559282261095e-08"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" name="fuel_pin/fuel" region="-3 1 -2" universe="1" />
+    <cell id="2" material="4" name="fuel_pin/gap" region="-6 4 -5 ~(-3 1 -2)" universe="1" />
+    <cell id="3" material="2" name="fuel_pin/clad" region="-9 28 -29 ~(-6 4 -5)" universe="1" />
+    <cell id="4" material="3" name="fuel_pin/water" region="~(-9 28 -29)" universe="1" />
+    <cell id="5" material="3" name="channel/water" region="-12 28 -29" universe="2" />
+    <cell id="6" material="2" name="channel/clad" region="-15 28 -29 ~(-12 28 -29)" universe="2" />
+    <cell id="7" material="3" name="channel/water" region="~(-15 28 -29)" universe="2" />
+    <cell id="8" material="3" universe="3" />
+    <cell id="9" material="1" name="grid_fuel_pin/fuel" region="-3 1 -2" universe="4" />
+    <cell id="10" material="4" name="grid_fuel_pin/gap" region="-6 4 -5 ~(-3 1 -2)" universe="4" />
+    <cell id="11" material="2" name="grid_fuel_pin/clad" region="-9 28 -29 ~(-6 4 -5)" universe="4" />
+    <cell id="12" material="2" name="grid_fuel_pin/water" region="~(-9 28 -29)" universe="4" />
+    <cell id="13" material="3" name="grid_channel/water" region="-12 28 -29" universe="5" />
+    <cell id="14" material="2" name="grid_channel/clad" region="-15 28 -29 ~(-12 28 -29)" universe="5" />
+    <cell id="15" material="2" name="grid_channel/water" region="~(-15 28 -29)" universe="5" />
+    <cell fill="6" id="16" name="assembly/layer01" region="-16" universe="8" />
+    <cell fill="7" id="17" name="assembly/grid01" region="-17 16" universe="8" />
+    <cell fill="6" id="18" name="assembly/layer02" region="-18 17" universe="8" />
+    <cell fill="7" id="19" name="assembly/grid02" region="-19 18" universe="8" />
+    <cell fill="6" id="20" name="assembly/layer03" region="-20 19" universe="8" />
+    <cell fill="7" id="21" name="assembly/grid03" region="-21 20" universe="8" />
+    <cell fill="6" id="22" name="assembly/layer04" region="-22 21" universe="8" />
+    <cell fill="7" id="23" name="assembly/grid04" region="-23 22" universe="8" />
+    <cell fill="6" id="24" name="assembly/layer05" region="-24 23" universe="8" />
+    <cell fill="7" id="25" name="assembly/grid05" region="-25 24" universe="8" />
+    <cell fill="6" id="26" name="assembly/layer06" region="-26 25" universe="8" />
+    <cell fill="7" id="27" name="assembly/grid06" region="-27 26" universe="8" />
+    <cell fill="6" id="28" name="assembly/layer07" region="27" universe="8" />
+    <cell fill="3" id="29" name="assembly" region="16 ~(-17 16) ~(-18 17) ~(-19 18) ~(-20 19) ~(-21 20) ~(-22 21) ~(-23 22) ~(-24 23) ~(-25 24) ~(-26 25) ~(-27 26) -27" universe="8" />
+    <cell fill="9" id="30" region="-30 28 -29" universe="10" />
+    <cell fill="3" id="31" region="~(-30 28 -29)" universe="10" />
+    <lattice id="6">
+      <pitch>1.26 1.26</pitch>
+      <outer>3</outer>
+      <dimension>17 17</dimension>
+      <lower_left>-10.71 -10.71</lower_left>
+      <universes>
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 2 1 1 2 1 1 2 1 1 1 1 1 
+1 1 1 2 1 1 1 1 1 1 1 1 1 2 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 2 1 1 1 1 1 1 1 1 1 2 1 1 1 
+1 1 1 1 1 2 1 1 2 1 1 2 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 </universes>
+    </lattice>
+    <lattice id="7">
+      <pitch>1.26 1.26</pitch>
+      <outer>3</outer>
+      <dimension>17 17</dimension>
+      <lower_left>-10.71 -10.71</lower_left>
+      <universes>
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 4 4 4 5 4 4 5 4 4 5 4 4 4 4 4 
+4 4 4 5 4 4 4 4 4 4 4 4 4 5 4 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 5 4 4 5 4 4 5 4 4 5 4 4 5 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 5 4 4 5 4 4 5 4 4 5 4 4 5 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 5 4 4 5 4 4 5 4 4 5 4 4 5 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 4 5 4 4 4 4 4 4 4 4 4 5 4 4 4 
+4 4 4 4 4 5 4 4 5 4 4 5 4 4 4 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 
+4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 </universes>
+    </lattice>
+    <lattice id="9">
+      <pitch>21.5 21.5</pitch>
+      <outer>3</outer>
+      <dimension>15 15</dimension>
+      <lower_left>-161.25 -161.25</lower_left>
+      <universes>
+3 3 3 3 3 3 8 8 8 3 3 3 3 3 3 
+3 3 3 3 8 8 8 8 8 8 8 3 3 3 3 
+3 3 3 8 8 8 8 8 8 8 8 8 3 3 3 
+3 3 8 8 8 8 8 8 8 8 8 8 8 3 3 
+3 8 8 8 8 8 8 8 8 8 8 8 8 8 3 
+3 8 8 8 8 8 8 8 8 8 8 8 8 8 3 
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 
+3 8 8 8 8 8 8 8 8 8 8 8 8 8 3 
+3 8 8 8 8 8 8 8 8 8 8 8 8 8 3 
+3 3 8 8 8 8 8 8 8 8 8 8 8 3 3 
+3 3 3 8 8 8 8 8 8 8 8 8 3 3 3 
+3 3 3 3 8 8 8 8 8 8 8 3 3 3 3 
+3 3 3 3 3 3 8 8 8 3 3 3 3 3 3 </universes>
+    </lattice>
+    <surface coeffs="-183.6" id="1" type="z-plane" />
+    <surface coeffs="183.6" id="2" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.3975" id="3" type="z-cylinder" />
+    <surface coeffs="-184.1" id="4" type="z-plane" />
+    <surface coeffs="198.9" id="5" type="z-plane" />
+    <surface coeffs="0.0 0.0 0.4125" id="6" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.475" id="9" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.5725" id="12" type="z-cylinder" />
+    <surface coeffs="0.0 0.0 0.6125" id="15" type="z-cylinder" />
+    <surface coeffs="-180.0" id="16" type="z-plane" />
+    <surface coeffs="-175.0" id="17" type="z-plane" />
+    <surface coeffs="-108.0" id="18" type="z-plane" />
+    <surface coeffs="-103.0" id="19" type="z-plane" />
+    <surface coeffs="-36.0" id="20" type="z-plane" />
+    <surface coeffs="-31.0" id="21" type="z-plane" />
+    <surface coeffs="36.0" id="22" type="z-plane" />
+    <surface coeffs="41.0" id="23" type="z-plane" />
+    <surface coeffs="108.0" id="24" type="z-plane" />
+    <surface coeffs="113.0" id="25" type="z-plane" />
+    <surface coeffs="180.0" id="26" type="z-plane" />
+    <surface coeffs="185.0" id="27" type="z-plane" />
+    <surface coeffs="-185.6" id="28" type="z-plane" />
+    <surface coeffs="199.4" id="29" type="z-plane" />
+    <surface coeffs="0.0 0.0 165.0" id="30" type="z-cylinder" />
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+  </settings>
+  </model>

@@ -1,0 +1,9 @@
+[ ] Overlaps Submodel (a list of fills and regions that overlaps. The latest region has priority over the previous regions.)
+[x] EParameter, EParameters : OpenMC can be used for parametric studies. a EParameters list can be exported to xml and attached to a model. Therefore master models can reuse the parameters for complex datasets. Update EModel.
+[x] Tallies Manager, easily create the most common tallies, and mesh tallies.
+[x] Statepoint loader.
+[x] Metasubmodel:  Create a submodel from submodel without creating a new universe each time.
+[ ] Source Manager
+[x] Check issues with openmc version 15.3
+[ ] Recreate the remove_surface function
+[x] Fix Case where sketch has flat triangles

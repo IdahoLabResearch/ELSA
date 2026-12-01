@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<materials>
+  <cross_sections>path/to/xs</cross_sections>
+  <material color="0 0 0" id="1" name="mat2">
+    <density units="sum"/>
+  </material>
+  <material color="0 0 0" id="2" name="mat3" temperature="300.0">
+    <density units="sum"/>
+  </material>
+  <material color="255 0 0" id="3">
+    <density units="g/cm3" value="1.0"/>
+    <nuclide ao="1.0" name="H1"/>
+    <sab name="c_H_in_H2O"/>
+  </material>
+  <material color="0 0 0" id="11">
+    <density units="sum"/>
+  </material>
+</materials>

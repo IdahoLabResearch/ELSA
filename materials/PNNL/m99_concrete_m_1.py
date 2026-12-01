@@ -1,0 +1,30 @@
+# 99 - Concrete, M-1
+# Density = 4.5 g/cm3 and weight fractions from Tables 51.93 and 51.95 of Reactor Handbook, 2nd edition, Vol. 1, Materials, edited by C.R. Tipton, 1960.
+
+from elsa import EMaterial
+
+m99 = EMaterial(name="Concrete, M-1", color=(40, 108, 40))
+m99.set_density("g/cm3", 4.500000)
+m99.add_nuclide("H1", 2.446534e-01)
+m99.add_nuclide("H2", 2.813838e-05)
+m99.add_nuclide("B10", 5.106111e-03)
+m99.add_nuclide("B11", 2.055274e-02)
+m99.add_nuclide("O16", 2.056764e-01)
+m99.add_nuclide("O17", 7.834741e-05)
+m99.add_nuclide("O18", 4.226637e-04)
+m99.add_nuclide("Mg24", 4.308211e-02)
+m99.add_nuclide("Mg25", 5.454122e-03)
+m99.add_nuclide("Mg26", 6.004988e-03)
+m99.add_nuclide("Cl35", 1.383521e-02)
+m99.add_nuclide("Cl37", 4.426681e-03)
+m99.add_nuclide("Mn55", 1.683484e-03)
+m99.add_nuclide("Ca40", 8.202667e-03)
+m99.add_nuclide("Ca42", 5.474594e-05)
+m99.add_nuclide("Ca43", 1.142303e-05)
+m99.add_nuclide("Ca44", 1.765070e-04)
+m99.add_nuclide("Ca46", 3.384602e-07)
+m99.add_nuclide("Ca48", 1.582301e-05)
+m99.add_nuclide("Fe54", 2.574922e-02)
+m99.add_nuclide("Fe56", 4.042077e-01)
+m99.add_nuclide("Fe57", 9.334918e-03)
+m99.add_nuclide("Fe58", 1.242306e-03)
