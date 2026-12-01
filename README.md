@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ELSA: Engineering Layer for System Analysis
 
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
@@ -67,7 +66,3 @@ python -m pip install .[test]
   ```
 
   upgrade OpenMC to a version that includes the precompiled NCrystal bindings—for example, `0.15.3` or newer.
-=======
-# ELSA
-ELSA is a Python-based utility suite built on the OpenMC API that streamlines the creation of materials, regions, and geometries for nuclear simulations. It enables modular, reusable submodels and efficient generation of complex 3D parametric geometries for reactor and radiation analysis.
->>>>>>> refs/rewritten/Merge-with-public-remote
